@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using System;
+using System.Diagnostics;
 
 [GlobalClass]
 public partial class Quest : Resource
@@ -10,40 +11,31 @@ public partial class Quest : Resource
     [Export] public int CurrentQuestState;
     [Export] public bool Completed, TurnedIn, InstantlyEmit;
     [Export] public string Timeline;
+    [Export] Array<InteractEffectResource> Effects = new Array<InteractEffectResource>();
 
-    Callable DisconnectDialogue;
+    Callable DisconnectDialogue, EndTimeline;
 
     [Signal] public delegate void _TurnInQuestEndedEventHandler();
 
         public void TurnInQuest()
         {
-            TurnedIn = true;
-            if (Timeline != null)
-              {
-                DisconnectDialogue = new Callable(this,MethodName.DisconnectTimeline);
-                for(int i = 0; i < Base.Effects?[CurrentQuestState].Effects.Count; i++)
-                {
-                    Base.Effects[CurrentQuestState].Effects[i].ConnectCall();
-                    DialogicCSharp.instance.DialogicRoot.Connect("signal_event",Base.Effects[CurrentQuestState].Effects[i].StartInteract);
-                    DialogicCSharp.instance.DialogicRoot.Connect("timeline_ended",Base.Effects[CurrentQuestState].Effects[i].EndInteract);
-                }
-                DialogicCSharp.instance.DialogicRoot.Connect("timeline_ended",DisconnectDialogue);
-              }
-            Base.EndQuest(this);
+            if (Completed)
+            {
+                TurnedIn = true;                
+                Base.EndQuest(this);
+            }
+            if (Timeline != "")
+            {
+                StartDialogue(Timeline);
+            }
+            else
+            {
+                EmitSignal_TurnInQuestEnded();
+            }
         }
 
         public void DisconnectTimeline()
         {
-            if (Timeline != null)
-              {
-                DisconnectDialogue = new Callable(this,MethodName.DisconnectTimeline);
-                for(int i = 0; i < Base.Effects?[CurrentQuestState].Effects.Count; i++)
-                {
-                    DialogicCSharp.instance.DialogicRoot.Disconnect("signal_event",Base.Effects[CurrentQuestState].Effects[i].StartInteract);
-                    DialogicCSharp.instance.DialogicRoot.Disconnect("timeline_ended",Base.Effects[CurrentQuestState].Effects[i].EndInteract);
-                }
-                DialogicCSharp.instance.DialogicRoot.Disconnect("timeline_ended",DisconnectDialogue);
-              }
             if (InstantlyEmit)
             {
                 EmitSignal("_TurnInQuestended");
@@ -52,6 +44,7 @@ public partial class Quest : Resource
 
     public void UpdateQuestState(int Update, bool Completed)
     {
+        Debug.WriteLine("Update: "+Update,"Completed: "+Completed);
         Quest Aux = (Quest)Duplicate();
         Aux.CurrentQuestState = Update;
         Aux.Completed = Completed;
@@ -60,14 +53,37 @@ public partial class Quest : Resource
             Aux.CompletedQuestStates.Add(Update);
         }
         GameManager.Instance.Data.Flags.ChangeDictArrayFlag(Base.DictKey,new Array<int>{Base.GameID},new Array<Variant>{Aux});
+        if (Base.EndDay && Completed)
+        {
+            Debug.WriteLine("Ending Day");
+            GameManager.Instance.Dates.PrepareEndDay();
+        }
     }
     public void StartQuest()
     {
         Base.StartQuest(this);   
     }
 
-    public void TriggerCheck()
+    public void TriggerCheck(Variant var, bool changed)
     {
         Base.Check(this);
     }
+
+
+    public void StartDialogue(string TimelineStart)
+    {
+        EndTimeline = new Callable(this,MethodName.EndDialogue);
+        //CheckTimeline = new Callable(this,MethodName.CheckCurrentTimeline);
+        //DialogicCSharp.instance.DialogicRoot.Connect("timeline_started",CheckTimeline);
+        for(int i = 0; i < Base.Effects[CurrentQuestState].Effects.Count; i++)
+        {
+            Effects.Add((InteractEffectResource)Base.Effects[CurrentQuestState].Effects[i].Duplicate());
+        }
+        DialogicCSharp.instance.StartDialogue(TimelineStart,true,false,EndTimeline,Effects);
     }
+    public void EndDialogue()
+    {
+      
+    }
+
+}

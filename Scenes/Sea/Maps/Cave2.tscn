@@ -7,13 +7,11 @@
 [ext_resource type="Script" uid="uid://cw2en3slmkxs7" path="res://Scripts/Overworld/DataTileMap.cs" id="3_pfhse"]
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="5_0or4s"]
 [ext_resource type="PackedScene" uid="uid://chhh4h1ln11bj" path="res://Prefabs/Overworld/enemy_spawner.tscn" id="6_4yr0v"]
-[ext_resource type="Resource" uid="uid://cxqb868icnqmh" path="res://Resources/BattleScenes/FirstBattle.tres" id="8_61k81"]
 [ext_resource type="PackedScene" uid="uid://ce7nskcq51oee" path="res://Prefabs/Overworld/EnemyArea.tscn" id="8_v2oit"]
 [ext_resource type="PackedScene" uid="uid://ri17sbak4ubw" path="res://Prefabs/Overworld/Items/ItemPickup.tscn" id="10_2dpo3"]
 [ext_resource type="Resource" uid="uid://6iy5icea64kl" path="res://Resources/CharacterBases/Enemies/Shrimpy.tres" id="10_emc08"]
 [ext_resource type="Script" uid="uid://gxymflr1xik3" path="res://Scripts/GameData/Characters/Stats.cs" id="11_1g5j4"]
 [ext_resource type="Resource" uid="uid://ccbpggt45xqro" path="res://Resources/Items/Consumable/Refresher.tres" id="11_og0cg"]
-[ext_resource type="Script" uid="uid://dbdef31it6o02" path="res://Scripts/Items/Consumables.cs" id="12_sbnd0"]
 [ext_resource type="Resource" uid="uid://cqi3tmr64djan" path="res://Resources/Moves/Enemy/Beams/Bubblebeam.tres" id="12_thqkx"]
 [ext_resource type="Script" uid="uid://btth50s6kipxf" path="res://Scripts/GameData/Characters/EnemyCharacter.cs" id="13_e5qep"]
 [ext_resource type="Script" uid="uid://cnghiawsylwhg" path="res://Scripts/GameData/Moves/Moves.cs" id="13_ry40x"]
@@ -23,13 +21,15 @@
 [ext_resource type="Resource" uid="uid://ctdvr3y2a0x6g" path="res://Resources/Moves/Enemy/Projectyles/Bubble.tres" id="18_mcehg"]
 [ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="20_1pmvr"]
 [ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="21_aff1k"]
+[ext_resource type="Script" uid="uid://v1cgtdjjxke3" path="res://Scripts/Items/Items.cs" id="24_n5ywg"]
 [ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="24_vo7e5"]
+[ext_resource type="Script" uid="uid://c5v6u3c8sgwgr" path="res://Scripts/Battle/Battle Scenes/FirstBattle.cs" id="25_vo7e5"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5ywg"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aff1k"]
 resource_local_to_scene = true
 size = Vector2(8, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gju6h"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vo7e5"]
 resource_local_to_scene = true
 size = Vector2(32, 8)
 
@@ -213,6 +213,19 @@ EquipStats = SubResource("Resource_f4quo")
 TotalStats = SubResource("Resource_jv4yb")
 AltStatus = null
 
+[sub_resource type="Resource" id="Resource_aff1k"]
+resource_local_to_scene = true
+script = ExtResource("24_vo7e5")
+KeyGameID = "None"
+
+[sub_resource type="Resource" id="Resource_yc55m"]
+script = ExtResource("25_vo7e5")
+PartyFloorY = null
+EnemyFloorY = null
+BattleMusic = 1
+LoseMusic = 2
+Itemdrops = SubResource("Resource_aff1k")
+
 [sub_resource type="Resource" id="Resource_pr4vu"]
 script = ExtResource("11_1g5j4")
 
@@ -346,25 +359,36 @@ EquipStats = SubResource("Resource_f4quo")
 TotalStats = SubResource("Resource_jv4yb")
 AltStatus = null
 
+[sub_resource type="Resource" id="Resource_n5ywg"]
+resource_local_to_scene = true
+script = ExtResource("24_vo7e5")
+KeyGameID = "None"
+
+[sub_resource type="Resource" id="Resource_gju6h"]
+script = ExtResource("25_vo7e5")
+PartyFloorY = null
+EnemyFloorY = null
+BattleMusic = 1
+LoseMusic = 2
+Itemdrops = SubResource("Resource_n5ywg")
+
 [sub_resource type="Resource" id="Resource_attgv"]
 script = ExtResource("20_1pmvr")
 DialogueTimelines = Array[String](["ItemPick"])
-KeyIndexes = Array[String](["WaterItem2"])
-Variants = [true]
 TimelineDict = null
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
 
-[sub_resource type="Resource" id="Resource_8ngnv"]
-script = ExtResource("12_sbnd0")
+[sub_resource type="Resource" id="Resource_jumwn"]
+script = ExtResource("24_n5ywg")
 Base = ExtResource("11_og0cg")
 Amount = 1
-metadata/_custom_type_script = "uid://dbdef31it6o02"
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
 
-[sub_resource type="Resource" id="Resource_quhw6"]
+[sub_resource type="Resource" id="Resource_eidkd"]
 script = ExtResource("24_vo7e5")
 KeyGameID = "WaterItem2"
 Delete = true
-ItemsToGive = Array[Object]([SubResource("Resource_8ngnv")])
+ItemsToGive = Array[Array]([[SubResource("Resource_jumwn")]])
 metadata/_custom_type_script = "uid://cxvl201jx7h07"
 
 [sub_resource type="Resource" id="Resource_rqc2j"]
@@ -388,6 +412,19 @@ stats = SubResource("Resource_fbvh4")
 EquipStats = SubResource("Resource_pr4vu")
 TotalStats = SubResource("Resource_yhvkc")
 AltStatus = null
+
+[sub_resource type="Resource" id="Resource_vo7e5"]
+resource_local_to_scene = true
+script = ExtResource("24_vo7e5")
+KeyGameID = "None"
+
+[sub_resource type="Resource" id="Resource_h1uti"]
+script = ExtResource("25_vo7e5")
+PartyFloorY = null
+EnemyFloorY = null
+BattleMusic = 1
+LoseMusic = 2
+Itemdrops = SubResource("Resource_vo7e5")
 
 [node name="Node2D" type="Node2D" unique_id=530375440]
 script = ExtResource("1_xlri6")
@@ -450,7 +487,7 @@ LoadPosition = Vector2(80, 144)
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
 position = Vector2(-12, 0)
-shape = SubResource("RectangleShape2D_n5ywg")
+shape = SubResource("RectangleShape2D_aff1k")
 
 [node name="Door4" parent="." unique_id=1683898404 instance=ExtResource("5_0or4s")]
 position = Vector2(112, 784)
@@ -459,20 +496,20 @@ LoadPosition = Vector2(144, -48)
 
 [node name="CollisionShape2D" parent="Door4" index="0" unique_id=1179102348]
 position = Vector2(0, 12)
-shape = SubResource("RectangleShape2D_gju6h")
+shape = SubResource("RectangleShape2D_vo7e5")
 
 [node name="Enemy Spawner" parent="." unique_id=570726936 node_paths=PackedStringArray("detectArea") instance=ExtResource("6_4yr0v")]
 position = Vector2(-112, 48)
 MainEnemies = Array[Object]([SubResource("Resource_mhot8"), SubResource("Resource_r6463")])
 SideEnemies = Array[Object]([SubResource("Resource_q7am0"), SubResource("Resource_gmai1")])
-Scene = ExtResource("8_61k81")
+Scene = SubResource("Resource_yc55m")
 detectArea = NodePath("../Area2D")
 
 [node name="Enemy Spawner3" parent="." unique_id=537223114 node_paths=PackedStringArray("detectArea") instance=ExtResource("6_4yr0v")]
 position = Vector2(64, 176)
 MainEnemies = Array[Object]([SubResource("Resource_6od4y"), SubResource("Resource_qcrv3")])
 SideEnemies = Array[Object]([SubResource("Resource_y2l0p"), SubResource("Resource_jun3n")])
-Scene = ExtResource("8_61k81")
+Scene = SubResource("Resource_gju6h")
 detectArea = NodePath("../Area2D")
 
 [node name="Area2D" parent="." unique_id=730846939 instance=ExtResource("8_v2oit")]
@@ -490,22 +527,16 @@ polygon = PackedVector2Array(272, -16, -8, -16, -8, 40, 272, 40)
 [node name="ItemPickup" parent="." unique_id=1839438257 instance=ExtResource("10_2dpo3")]
 position = Vector2(592, 224)
 
-[node name="ItemInteract" parent="ItemPickup" index="0" unique_id=1282909236 node_paths=PackedStringArray("Effects")]
+[node name="ItemInteract" parent="ItemPickup" index="0" unique_id=1282909236]
 TimelineGroup = Array[Object]([SubResource("Resource_attgv")])
-Effects = [NodePath("Item")]
-EffectResources = Array[ExtResource("21_aff1k")]([SubResource("Resource_quhw6")])
-
-[node name="Item" parent="ItemPickup/ItemInteract" index="1" unique_id=946507474 node_paths=PackedStringArray("interact")]
-KeyGameID = "WaterItem2"
-ItemsToGive = Array[Object]([SubResource("Resource_8ngnv")])
-interact = NodePath("..")
+EffectResources = Array[ExtResource("21_aff1k")]([SubResource("Resource_eidkd")])
 
 [node name="Enemy Spawner2" parent="." unique_id=1236691235 node_paths=PackedStringArray("detectArea") instance=ExtResource("6_4yr0v")]
 position = Vector2(293, 480)
 MainEnemies = Array[Object]([SubResource("Resource_rqc2j"), SubResource("Resource_jjrc1")])
 SideEnemies = Array[Object]([])
 EnemyPos = Array[Vector2]([Vector2(50, 0)])
-Scene = ExtResource("8_61k81")
+Scene = SubResource("Resource_h1uti")
 detectArea = NodePath("../Area2D2")
 
 [editable path="Cams"]

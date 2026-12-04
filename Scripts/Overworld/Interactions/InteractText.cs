@@ -9,23 +9,20 @@ public partial class InteractText : Interact
     [Export] protected Array<Timelines> TimelineGroup;
     [Export] protected int TimelineGroupIndex, TimelineIndex;
     [Export] protected string Timeline = "Test";
-    [Export] bool PauseWhenDialogue;
+    [Export] bool PauseWhenDialogue, Turn;
   
     [Export] Array<DialogueVariables> Variables;
-    [Export] Array<InteractEffect> Effects = new Array<InteractEffect>();
     [Export] Array<InteractEffectResource> EffectResources = new Array<InteractEffectResource>();
 
 
-    Callable disable, CheckTimeline;
+    Callable disable;
     public override void _Ready()
     {
         base._Ready();
         disable = new Callable(this, MethodName.Disable);
-        CheckTimeline = new Callable(this,MethodName.CheckIfCurrentTimeline);
 
         for(int i = 0; i < EffectResources.Count; i++)
         {
-            Debug.WriteLine("Ready effect: "+i);
             EffectResources[i].BaseNode = this;
             EffectResources[i].Ready();
         }
@@ -35,7 +32,33 @@ public partial class InteractText : Interact
 
     public override void interact(OverworldController Player)
     {
-        DialogicCSharp.instance.DialogicRoot.Connect("timeline_started",CheckTimeline);
+        if (Turn)
+        {
+            FacingDirection = Player.FacingDirection * -1;
+            if (FacingDirection.X != 0)
+            {
+                Flip();
+            }
+            AnimatorTree?.Set("parameters/Idle/blend_position", new Vector2(FacingDirection.X, -FacingDirection.Y));
+        }
+                Array<PlayerController> party = GameManager.Instance.Characters;
+        for (int i = 0; i < party.Count; i++)
+        {
+            if (party[i].Leader)
+            {
+                party[i].InteractCollider.GetChild<CollisionShape2D>(0).Disabled = true;
+            }
+        }
+
+        for(int i = 0; i < TimelineGroup.Count; i++)
+        {
+            if (TimelineGroup[i].CheckTimeline())
+            {
+                TimelineGroupIndex = i;
+            }
+        }
+
+
         if (SpokenTo && TimelineIndex < TimelineGroup[TimelineGroupIndex].DialogueTimelines.Count - 1)
         {
             TimelineIndex++;
@@ -51,20 +74,11 @@ public partial class InteractText : Interact
         Timeline = TimelineGroup[TimelineGroupIndex].DialogueTimelines[id];
         Debug.WriteLine("Tiemline: " + Timeline + " id: " + id + " count: " + TimelineGroup[TimelineGroupIndex].DialogueTimelines.Count);
         DialogicCSharp DialogicInstance = DialogicCSharp.instance;
-        //DialogicInstance.DialogicRoot.Connect("timeline_ended", disable);
-
-
-        /*if (Variables != null)
-        {
-            for (int i = 0; i < Variables.Count; i++)
-            {
-                Variables[i].SetVariable();
-            }            
-        }*/
-        DialogicInstance.StartDialogue(Timeline, PauseWhenDialogue, false);
+        DialogicInstance.StartDialogue(Timeline, PauseWhenDialogue, false,disable,EffectResources);
     }
     public virtual void Disable()
     {
+        Debug.WriteLine("Disabling");
         SetFlags();
         Array<PlayerController> party = GameManager.Instance.Characters;
         for (int i = 0; i < party.Count; i++)
@@ -74,17 +88,14 @@ public partial class InteractText : Interact
                 party[i].InteractCollider.GetChild<CollisionShape2D>(0).Disabled = false;
             }
         }
-        DialogicCSharp DialogicInstance = DialogicCSharp.instance;
-        DialogicInstance.DialogicRoot.Disconnect("timeline_ended", disable);
-        DialogicInstance.DialogicRoot.Disconnect("timeline_started", CheckTimeline);
-        Debug.WriteLine("Effectresources: "+EffectResources?.Count);
-        for(int i = 0; i < EffectResources?.Count; i++)
+    }
+    protected virtual void Flip()
+    {
+        if (FacingDirection.X / Mathf.Abs(FacingDirection.X) > 0 != FacingRight)
         {
-            Debug.WriteLine("Disconnecting Effects");
-            DialogicInstance.DialogicRoot.Disconnect("signal_event",EffectResources[i].StartInteract);
-            DialogicInstance.DialogicRoot.Disconnect("timeline_ended",EffectResources[i].EndInteract);
+            Scale = new Vector2(Scale.X * -1, Scale.Y);
+            FacingRight = !FacingRight;
         }
-
     }
 
     void SetFlags()
@@ -100,26 +111,5 @@ public partial class InteractText : Interact
             }            
         }
     }
-    void CheckIfCurrentTimeline()
-    {
-        DialogicCSharp DialogicInstance = DialogicCSharp.instance;
-        if(DialogicInstance.Timelines[0] == Timeline)
-        {
-            DialogicInstance.DialogicRoot.Connect("timeline_ended", disable);
-            for(int i = 0; i < EffectResources?.Count; i++)
-            {
-                Debug.WriteLine("Connecting events");
-                EffectResources[i].ConnectCall();
-                DialogicInstance.DialogicRoot.Connect("signal_event",EffectResources[i].StartInteract);
-                DialogicInstance.DialogicRoot.Connect("timeline_ended",EffectResources[i].EndInteract);
-            }            
-            if (Variables != null)
-            {
-                for (int i = 0; i < Variables.Count; i++)
-                {
-                    Variables[i].SetVariable();
-                }            
-            }
-        }
-    }
+
 }

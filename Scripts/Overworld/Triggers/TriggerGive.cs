@@ -17,8 +17,9 @@ public partial class TriggerGive : Node
         Data.Flags._DictFlagsChanged+=GiveObjects;
     }
 
-    private void GiveObjects(string Change, bool Changed)
+    private void GiveObjects(Variant ChangeVar, bool Changed)
     {
+        string Change = (string)ChangeVar;
         if (Changed)
         {
             for (int i = 0; i < Objects.Count; i++)
@@ -40,7 +41,7 @@ public partial class TriggerGive : Node
                             DialogicCSharp.instance.SetVariable("Number","ItemAmount",Objects[i].Item.Amount);                
                             break;
                     }
-                    DialogicCSharp.instance.StartDialogue(Objects[i].Timeline, true, false);
+                    DialogicCSharp.instance.StartDialogue(Objects[i].Timeline, true, false,new Callable());
                 }
             }
         }

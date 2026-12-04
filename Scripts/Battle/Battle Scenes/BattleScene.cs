@@ -32,7 +32,7 @@ public partial class BattleScene : Resource
         Dialog = DialogicCSharp.instance;
         Battle = BattleManager.instance;
         endDialogue = new Callable(this, MethodName.EndDialogue);
-        CheckCurrentTimeline =  new Callable(this,MethodName.CheckTimeline);
+        //CheckCurrentTimeline =  new Callable(this,MethodName.CheckTimeline);
         //Dialog?.DialogicRoot?.Connect("timeline_ended", endDialogue);
 
         Itemdrops.ItemsToGive.Clear();
@@ -221,8 +221,11 @@ public partial class BattleScene : Resource
     public void StartDialogue(string timeline, bool Pause, bool Auto, TimelineType type)
     {
         timelineType = type;
-        Dialog.DialogicRoot.Connect("timeline_started",CheckCurrentTimeline);
-        Dialog.StartDialogue(timeline, Pause, Auto);
+        //Dialog.DialogicRoot.Connect("timeline_started",CheckCurrentTimeline); 
+        Array<InteractEffectResource> AuxResources = Effects.Duplicate();
+        AuxResources.Add(Itemdrops);
+        Debug.WriteLine("Auxresources: "+AuxResources);
+        Dialog.StartDialogue(timeline, Pause, Auto,endDialogue,AuxResources);
         if (Auto)
         {
             Dialog.CallDeferred("AutoAdvance", true, false);
@@ -231,15 +234,10 @@ public partial class BattleScene : Resource
     public virtual void EndDialogue()
     {
         //if(argument=="End"){
-        Dialog.DialogicRoot.Disconnect("timeline_started",CheckCurrentTimeline);
-        Dialog?.DialogicRoot?.Disconnect("timeline_ended", endDialogue);
+        //Dialog.DialogicRoot.Disconnect("timeline_started",CheckCurrentTimeline);
+        //Dialog?.DialogicRoot?.Disconnect("timeline_ended", endDialogue);
 
-        for(int i = 0; i < Effects?.Count; i++)
-            {
-                Effects[i].ConnectCall();
-                Dialog.DialogicRoot.Disconnect("signal_event",Effects[i].StartInteract);
-                Dialog.DialogicRoot.Disconnect("timeline_ended",Effects[i].EndInteract);
-            }            
+        //Dialog.DisconnectEffects(Effects);           
         switch (timelineType)
         {
             case TimelineType.StartTurn:
@@ -283,49 +281,11 @@ public partial class BattleScene : Resource
         }
     }
 
-    protected virtual void StartCutscene(string Cutscene)
-    {
-        string[] CutsceneSplit = Cutscene.Split("_");
-        Debug.WriteLine("ContainsCutscene: " + CutsceneAnimator.CutsceneNames.Contains(Cutscene));
-         if (CutsceneAnimator.CutsceneNames.Contains(CutsceneSplit[0]))
-            {
-                if (CutsceneSplit.Length > 1)
-                {
-                    if(CutsceneSplit[1] == "false")
-                    {
-                        CutsceneAnimator.PlayAnimation(CutsceneSplit[0],false);                        
-                    }             
-                }
-                else
-                {
-                    CutsceneAnimator.PlayAnimation(CutsceneSplit[0]);                        
-                }
-            }            
-    }
-    protected virtual void EndCutscene(string Argument)
-    {
-        if (Argument == "EndCutscene")
-        {
-            CutsceneAnimator.EndAnimation();
-        }
-    }
+   
     protected virtual void EndPostBattle()
     {
         Dialog?.DialogicRoot?.Disconnect("timeline_ended", endPostBattle);
     }
 
-    void CheckTimeline()
-    {
-        if(Dialog.Timelines[0] == CurrentTimeline)
-        {
-            Dialog?.DialogicRoot?.Connect("timeline_ended", endDialogue);
-            for(int i = 0; i < Effects?.Count; i++)
-            {
-                Debug.WriteLine("Connecting events");
-                Effects[i].ConnectCall();
-                Dialog.DialogicRoot.Connect("signal_event",Effects[i].StartInteract);
-                Dialog.DialogicRoot.Connect("timeline_ended",Effects[i].EndInteract);
-            }            
-        }
-    }
 }
+

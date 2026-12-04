@@ -38,7 +38,6 @@ public partial class ItemInteractEffect : InteractEffect
 
         for(int i = 0;i<ItemsToGive.Count;i++){
             ItemLists[(int)ItemsToGive[i].Base.type].AddItem(ItemsToGive[i]);
-            Debug.WriteLine("Amount: "+ItemLists[(int)ItemsToGive[i].Base.type].items[ItemLists[(int)ItemsToGive[i].Base.type].items.Count-1].Amount);
         }
         interact.AnimatorTree?.Set("parameters/conditions/Taking",true);
         GameManager.Instance.Data.Flags.Dict[KeyGameID] = true;

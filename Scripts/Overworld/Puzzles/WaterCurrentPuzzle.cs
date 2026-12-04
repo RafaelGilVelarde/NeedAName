@@ -63,8 +63,9 @@ public partial class WaterCurrentPuzzle : PuzzleCheck
             ActivateEffect();
         }
     }*/
-    public override void CheckDict(string Key, bool Changed)
+    public override void CheckDict(Variant KeyVar, bool Changed)
     {
+        string Key = (string)KeyVar;
         if(KeyIndex == Key){
             ActivateEffect();
         }    }

@@ -8,11 +8,25 @@
 [ext_resource type="PackedScene" uid="uid://chhh4h1ln11bj" path="res://Prefabs/Overworld/enemy_spawner.tscn" id="5_atkug"]
 [ext_resource type="Script" uid="uid://dfby5c7iu111y" path="res://Scripts/Battle/Battle Scenes/BattleScene.cs" id="6_avly0"]
 [ext_resource type="PackedScene" uid="uid://ce7nskcq51oee" path="res://Prefabs/Overworld/EnemyArea.tscn" id="7_660su"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="8_4vim5"]
 [ext_resource type="TileSet" uid="uid://brtcbmfmqd2ma" path="res://Resources/Tilesets/Maps/Forest/ForestTrees.tres" id="9_660su"]
+[ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="9_fmapl"]
 [ext_resource type="PackedScene" uid="uid://bbvmtunwlfmvt" path="res://Prefabs/Characters/Overworld/Objects/EnterableHouse.tscn" id="10_02213"]
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="11_y387e"]
+[ext_resource type="PackedScene" uid="uid://0227y1s8gwy7" path="res://Prefabs/Overworld/Events/BaseEventArea.tscn" id="14_xb65u"]
+[ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="15_2hs70"]
+[ext_resource type="Script" uid="uid://ddrrpguh68ss6" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/CutsceneInteractEffectResource.cs" id="16_6v8fl"]
+[ext_resource type="Script" uid="uid://uv41agbbvlq5" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/BattleInteractEffectResource.cs" id="17_wv88m"]
+[ext_resource type="PackedScene" uid="uid://do4leaba862pv" path="res://Prefabs/Characters/EnemyInteractCharacter.tscn" id="18_yibwx"]
+[ext_resource type="Script" uid="uid://dkb1hq6bn1jwq" path="res://Scripts/Bases/Characters/CharacterBase.cs" id="19_tvrtg"]
+[ext_resource type="Script" uid="uid://chn0fjulxqygf" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/SetVariableManuallyInteractEffectResource.cs" id="19_wv88m"]
+[ext_resource type="Script" uid="uid://gxymflr1xik3" path="res://Scripts/GameData/Characters/Stats.cs" id="20_glbod"]
+[ext_resource type="Script" uid="uid://btth50s6kipxf" path="res://Scripts/GameData/Characters/EnemyCharacter.cs" id="21_2dc1h"]
 
-[sub_resource type="Resource" id="Resource_02213"]
+[sub_resource type="Resource" id="Resource_6v8fl"]
+script = ExtResource("9_fmapl")
+
+[sub_resource type="Resource" id="Resource_wv88m"]
 resource_local_to_scene = true
 script = ExtResource("6_avly0")
 PartyFloorY = null
@@ -20,9 +34,130 @@ EnemyFloorY = null
 BattleMusic = 1
 LoseMusic = 2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_17kru"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yibwx"]
 resource_local_to_scene = true
 size = Vector2(16, 240)
+
+[sub_resource type="Resource" id="Resource_lkaqv"]
+script = ExtResource("15_2hs70")
+DialogueTimelines = Array[String](["Square"])
+TimelineDict = Dictionary[String, Variant]({})
+
+[sub_resource type="Resource" id="Resource_6cr0h"]
+script = ExtResource("16_6v8fl")
+metadata/_custom_type_script = "uid://ddrrpguh68ss6"
+
+[sub_resource type="Resource" id="Resource_4a05e"]
+script = ExtResource("17_wv88m")
+BattleStartPaths = Array[String](["../Character/OverworldController/BattleStart"])
+metadata/_custom_type_script = "uid://uv41agbbvlq5"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvrtg"]
+resource_local_to_scene = true
+size = Vector2(24, 24)
+
+[sub_resource type="Resource" id="Resource_glbod"]
+resource_local_to_scene = true
+script = ExtResource("17_wv88m")
+BattleStartPaths = Array[String](["../OverworldController/BattleStart"])
+metadata/_custom_type_script = "uid://uv41agbbvlq5"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2dc1h"]
+resource_local_to_scene = true
+size = Vector2(25, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cr0h"]
+resource_local_to_scene = true
+size = Vector2(25, 25)
+
+[sub_resource type="Resource" id="Resource_yibwx"]
+script = ExtResource("16_6v8fl")
+metadata/_custom_type_script = "uid://ddrrpguh68ss6"
+
+[sub_resource type="Resource" id="Resource_tvrtg"]
+script = ExtResource("19_wv88m")
+ManualChange = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://chn0fjulxqygf"
+
+[sub_resource type="Resource" id="Resource_ntua2"]
+resource_local_to_scene = true
+script = ExtResource("9_fmapl")
+KeyGameID = "None"
+
+[sub_resource type="Resource" id="Resource_qdxm5"]
+resource_local_to_scene = true
+script = ExtResource("6_avly0")
+PartyFloorY = null
+EnemyFloorY = null
+BattleMusic = 1
+Itemdrops = SubResource("Resource_ntua2")
+Effects = Array[ExtResource("8_4vim5")]([SubResource("Resource_yibwx"), SubResource("Resource_tvrtg")])
+
+[sub_resource type="Resource" id="Resource_xvol2"]
+script = ExtResource("19_tvrtg")
+MoveSFX = null
+HitSFX = null
+EffectLists = null
+
+[sub_resource type="Resource" id="Resource_f4quo"]
+script = ExtResource("20_glbod")
+Lv = null
+MaxHP = null
+HP = null
+Atk = null
+Def = null
+SpAtk = null
+SpDef = null
+Speed = null
+WP = null
+
+[sub_resource type="Resource" id="Resource_jv4yb"]
+script = ExtResource("20_glbod")
+Lv = null
+MaxHP = null
+HP = null
+Atk = null
+Def = null
+SpAtk = null
+SpDef = null
+Speed = null
+WP = null
+
+[sub_resource type="Resource" id="Resource_q0c02"]
+script = ExtResource("20_glbod")
+Lv = null
+MaxHP = null
+HP = null
+Atk = null
+Def = null
+SpAtk = null
+SpDef = null
+Speed = null
+WP = null
+
+[sub_resource type="Resource" id="Resource_f4d5u"]
+resource_local_to_scene = true
+script = ExtResource("21_2dc1h")
+Base = SubResource("Resource_xvol2")
+Moves = Array[Object]([])
+items = Array[Object]([])
+Equipment = Array[Object]([])
+stats = SubResource("Resource_q0c02")
+EquipStats = SubResource("Resource_f4quo")
+TotalStats = SubResource("Resource_jv4yb")
+AltStatus = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yjocd"]
+resource_local_to_scene = true
+size = Vector2(22, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iaeih"]
+resource_local_to_scene = true
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lelmq"]
+resource_local_to_scene = true
+size = Vector2(46.475, 59)
 
 [node name="Node2D" type="Node2D" unique_id=570899261]
 script = ExtResource("1_avly0")
@@ -81,7 +216,7 @@ polygon = PackedVector2Array(16, 16, 0, 16, 4, 28, 20, 28)
 
 [node name="Enemy Spawner" parent="." unique_id=53266563 node_paths=PackedStringArray("detectArea") instance=ExtResource("5_atkug")]
 position = Vector2(64, 4)
-Scene = SubResource("Resource_02213")
+Scene = SubResource("Resource_wv88m")
 detectArea = NodePath("../Area2D")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1713198310]
@@ -94,15 +229,70 @@ position = Vector2(648, -192)
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("11_y387e")]
 position = Vector2(0, -288)
+Scene = 13
+Area = 1
+LoadPosition = Vector2(-496, 248)
 
 [node name="Door2" parent="." unique_id=374951567 instance=ExtResource("11_y387e")]
 position = Vector2(0, 288)
+Scene = 8
+Area = 1
+LoadPosition = Vector2(0, -504)
 
 [node name="Door3" parent="." unique_id=1134714804 instance=ExtResource("11_y387e")]
 position = Vector2(832, -28)
+Scene = 11
+Area = 1
+LoadPosition = Vector2(-728, -96)
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_17kru")
+shape = SubResource("RectangleShape2D_yibwx")
+
+[node name="Area2D2" parent="." unique_id=629301835 node_paths=PackedStringArray("Effects") instance=ExtResource("14_xb65u")]
+position = Vector2(8, -192)
+CheckDict = Dictionary[String, Variant]({
+"ForestSquare": false
+})
+ChangeDict = Dictionary[String, Variant]({})
+Timelines = Array[Object]([SubResource("Resource_lkaqv")])
+CheckValues = Array[Object]([])
+TweenTimes = Array[Object]([])
+Variables = Array[Object]([])
+Effects = Array[Object]([])
+EffectResources = Array[Object]([SubResource("Resource_6cr0h"), SubResource("Resource_4a05e")])
+
+[node name="CollisionPolygon2D" parent="Area2D2" index="0"]
+polygon = PackedVector2Array(88, 72, 88, 48, -104, 48, -104, 72)
+
+[node name="Character" parent="." unique_id=1834513577 instance=ExtResource("18_yibwx")]
+position = Vector2(0, 20)
+
+[node name="CollisionShape2D" parent="Character" index="0" unique_id=1831021069]
+shape = SubResource("RectangleShape2D_tvrtg")
+
+[node name="Battle" parent="Character" index="1" unique_id=1423866277]
+EffectResources = Array[ExtResource("8_4vim5")]([SubResource("Resource_glbod")])
+
+[node name="CollisionShape2D" parent="Character/OverworldController/Area2D" parent_id_path=PackedInt32Array(1834513577, 2071790070) index="0" unique_id=809018392]
+shape = SubResource("RectangleShape2D_2dc1h")
+
+[node name="CollisionShape2D" parent="Character/OverworldController/Hurtbox" parent_id_path=PackedInt32Array(1834513577, 844753452) index="0" unique_id=301743739]
+shape = SubResource("RectangleShape2D_6cr0h")
+
+[node name="BattleStart" parent="Character/OverworldController" parent_id_path=PackedInt32Array(1834513577, 1701198914) index="3" unique_id=597410356]
+scene = SubResource("Resource_qdxm5")
+
+[node name="BattleCharacter" parent="Character" index="3" unique_id=1992698993]
+Character = SubResource("Resource_f4d5u")
+
+[node name="CollisionShape2D" parent="Character/BattleCharacter/Hitbox" parent_id_path=PackedInt32Array(1834513577, 440007294) index="0" unique_id=557952078]
+shape = SubResource("RectangleShape2D_yjocd")
+
+[node name="CollisionShape2D" parent="Character/BattleCharacter/Hurtbox" parent_id_path=PackedInt32Array(1834513577, 656277864) index="0" unique_id=365359841]
+shape = SubResource("RectangleShape2D_iaeih")
+
+[node name="CollisionShape2D" parent="Character/BattleCharacter/Blockbox" parent_id_path=PackedInt32Array(1834513577, 172316861) index="0" unique_id=2023012338]
+shape = SubResource("RectangleShape2D_lelmq")
 
 [editable path="CollisionMap"]
 [editable path="Cams"]
@@ -110,3 +300,5 @@ shape = SubResource("RectangleShape2D_17kru")
 [editable path="Area2D"]
 [editable path="Enemy Spawner"]
 [editable path="Door3"]
+[editable path="Area2D2"]
+[editable path="Character"]

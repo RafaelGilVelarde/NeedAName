@@ -75,9 +75,15 @@ tile_set = ExtResource("6_k5pp7")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("7_k5pp7")]
 position = Vector2(0, -544)
+Scene = 14
+Area = 1
+LoadPosition = Vector2(0, 248)
 
 [node name="Door2" parent="." unique_id=569529301 instance=ExtResource("7_k5pp7")]
 position = Vector2(704, -144)
+Scene = 7
+Area = 1
+LoadPosition = Vector2(-508, -56)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
 shape = SubResource("RectangleShape2D_k5pp7")

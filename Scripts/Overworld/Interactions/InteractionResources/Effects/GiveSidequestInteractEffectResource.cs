@@ -1,12 +1,12 @@
 using Godot;
 using Godot.Collections;
-using System;
+using System.Diagnostics;
+using System.Linq;
 
 [GlobalClass]
 public partial class GiveSidequestInteractEffectResource : InteractEffectResource
 {
     [Export] Array<Quest> quest;
-    [Export] Array<string> DictKey;
 
     public override void Ready()
     {
@@ -20,19 +20,20 @@ public partial class GiveSidequestInteractEffectResource : InteractEffectResourc
     void GiveQuest(string argument)
     {
         string[] Split = argument.Split("_");
+        Flags Flags = GameManager.Instance.Data.Flags;
+
+        
         if(Split[0] == "GiveQuest")
         {
+            int Index = 0;
+            QuestBase BaseQuest;
             if (Split.Length > 1)
             {
-                int Index = Split[1].ToInt();
-                GameManager.Instance.Data.Flags.ChangeDictArrayFlag(DictKey[Index],new Array<int> {quest[Index].Base.GameID}, new Array<Variant> {quest});                
-                ((Array<Quest>)GameManager.Instance.Data.Flags.Dict[DictKey[Index]])[quest[Index].Base.GameID].StartQuest();
+                Index = Split[1].ToInt();
             }
-            else
-            {
-                GameManager.Instance.Data.Flags.ChangeDictArrayFlag(DictKey[0],new Array<int> {quest[0].Base.GameID}, new Array<Variant> {quest});                
-                ((Array<Quest>)GameManager.Instance.Data.Flags.Dict[DictKey[0]])[quest[0].Base.GameID].StartQuest();
-            }
+            BaseQuest = quest[Index].Base;
+            Flags.ChangeDictArrayFlag(BaseQuest.DictKey,new Array<int> {BaseQuest.GameID}, new Array<Variant> {quest[Index].Duplicate()});                
+            ((Array<Quest>)Flags.Dict[BaseQuest.DictKey])[BaseQuest.GameID].StartQuest();
         }
     }
 }

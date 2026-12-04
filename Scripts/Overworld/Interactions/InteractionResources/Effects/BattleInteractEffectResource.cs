@@ -7,16 +7,9 @@ using System.Diagnostics;
 public partial class BattleInteractEffectResource : InteractEffectResource
 {
     [Export] Array<string> BattleStartPaths;
-    Array<BattleStart> Battles = new Array<BattleStart>();
     public override void Ready()
     {
         base.Ready();
-        for(int i = 0; i < BattleStartPaths.Count; i++)
-        {
-            Debug.WriteLine("Battlenode count: "+BattleStartPaths.Count);
-            Debug.WriteLine("BattleNode: "+BaseNode.GetNode(BattleStartPaths[i]));
-            Battles.Add((BattleStart)BaseNode.GetNode(BattleStartPaths[i]));
-        }
     }
     public override void ConnectCall()
     {
@@ -24,6 +17,20 @@ public partial class BattleInteractEffectResource : InteractEffectResource
         base.ConnectCall();
     }
      void Battle(string argument){
+        Array<BattleStart> Battles = new Array<BattleStart>();
+        Node AuxNode;
+        if (BaseNode != null)
+        {
+            AuxNode = BaseNode;
+        }
+        else
+        {
+            AuxNode = GameManager.Instance.controller.GetTree().CurrentScene;
+        }
+        for(int i = 0; i < BattleStartPaths.Count; i++)
+        {
+            Battles.Add((BattleStart)AuxNode.GetNode(BattleStartPaths[i]));
+        }
         string[] BattleSplit = argument.Split("_");
         if(BattleSplit[0] == "Fight")
         {

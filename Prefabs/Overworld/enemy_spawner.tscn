@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://ctdvr3y2a0x6g" path="res://Resources/Moves/Enemy/Projectyles/Bubble.tres" id="10_xxm37"]
 [ext_resource type="Script" uid="uid://dfby5c7iu111y" path="res://Scripts/Battle/Battle Scenes/BattleScene.cs" id="11_gl3md"]
 [ext_resource type="Script" uid="uid://btth50s6kipxf" path="res://Scripts/GameData/Characters/EnemyCharacter.cs" id="11_ni30w"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="11_ocoea"]
+[ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="12_87s1w"]
 
 [sub_resource type="Resource" id="Resource_f4quo"]
 script = ExtResource("7_diplw")
@@ -192,6 +194,11 @@ EquipStats = SubResource("Resource_f4quo")
 TotalStats = SubResource("Resource_jv4yb")
 AltStatus = null
 
+[sub_resource type="Resource" id="Resource_4ydfv"]
+resource_local_to_scene = true
+script = ExtResource("12_87s1w")
+KeyGameID = "None"
+
 [sub_resource type="Resource" id="Resource_7bef2"]
 resource_local_to_scene = true
 script = ExtResource("11_gl3md")
@@ -199,6 +206,7 @@ PartyFloorY = null
 EnemyFloorY = null
 BattleMusic = 1
 LoseMusic = 2
+Itemdrops = SubResource("Resource_4ydfv")
 
 [node name="Enemy Spawner" type="Node2D" unique_id=1962168391]
 position = Vector2(-104, -32)

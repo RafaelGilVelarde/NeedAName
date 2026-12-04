@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://c1xffkkh8tw2t" path="res://Prefabs/Animators/Party/Battle/BirbBattleAnimator.tscn" id="9_s6u5p"]
 [ext_resource type="Script" uid="uid://cbgw6teti2jjt" path="res://Scripts/Bases/Moves/DumyEnemyMove.cs" id="9_voesq"]
 [ext_resource type="PackedScene" uid="uid://ddro5vmdjl2si" path="res://Prefabs/Animators/Party/Overworld/BirbOverworldAnimator.tscn" id="10_ih616"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="10_owm11"]
+[ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="11_2uue5"]
 [ext_resource type="Script" uid="uid://kcsrgtg6hcqr" path="res://Scripts/Bases/Characters/EnemyCharacterBase.cs" id="15_sd2km"]
 [ext_resource type="Script" uid="uid://bmy35woanbh8c" path="res://Scripts/Overworld/Behaviours/Steering/DangerBehaviour.cs" id="17_0tx57"]
 [ext_resource type="Script" uid="uid://dkb1hq6bn1jwq" path="res://Scripts/Bases/Characters/CharacterBase.cs" id="18_jyiej"]
@@ -71,11 +73,18 @@ size = Vector2(25, 25)
 resource_local_to_scene = true
 size = Vector2(25, 25)
 
+[sub_resource type="Resource" id="Resource_djxel"]
+resource_local_to_scene = true
+script = ExtResource("11_2uue5")
+KeyGameID = "None"
+
 [sub_resource type="Resource" id="Resource_cqcim"]
+resource_local_to_scene = true
 script = ExtResource("4_7sqs1")
 PartyFloorY = null
 EnemyFloorY = null
 BattleMusic = 1
+Itemdrops = SubResource("Resource_djxel")
 
 [sub_resource type="Resource" id="Resource_2lpbm"]
 resource_local_to_scene = true
@@ -93,6 +102,7 @@ WP = null
 [sub_resource type="Resource" id="Resource_bvhfa"]
 resource_local_to_scene = true
 script = ExtResource("15_sd2km")
+Drops = null
 BaseStats = SubResource("Resource_2lpbm")
 Name = "dfbv"
 OverworldAnimator = ExtResource("10_ih616")
@@ -753,7 +763,6 @@ EnemyPos = Array[Vector2]([Vector2(100, 0), Vector2(100, 100)])
 [node name="TileCheck" type="Node2D" parent="OverworldController" unique_id=1362281393 node_paths=PackedStringArray("BaseNode")]
 script = ExtResource("18_ksed5")
 BaseNode = NodePath("..")
-TileOffset = Vector2(16, 16)
 
 [node name="BattleCharacter" type="CharacterBody2D" parent="." unique_id=1992698993 node_paths=PackedStringArray("Hitbox", "Hurtbox", "Blockbox", "Overworld", "PartyButtons", "EnemyButtons", "selectActions", "MainSprite", "ThisParty", "EnemyParty", "StateParticles", "HitParticles", "ShootNode", "FloorNode", "TargetNode", "TextNode", "HPBar", "StatMods", "SFXPlayers", "SoundEffectController")]
 process_mode = 4

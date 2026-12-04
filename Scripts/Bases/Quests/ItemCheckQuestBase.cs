@@ -1,12 +1,13 @@
 using Godot;
 using Godot.Collections;
+using Microsoft.VisualBasic;
 using System;
 
 [GlobalClass]
 public partial class ItemCheckQuestBase : QuestBase
 {
     [Export] Array<Array<Items>> ItemChecks;
-    [Export] Array<string> Timelines;
+    [Export] Array<string> CheckTimelines;
     public override void StartQuest(Quest quest)
     {
         base.StartQuest(quest);
@@ -62,7 +63,11 @@ public partial class ItemCheckQuestBase : QuestBase
         }
         for(int i = 0; i < Indexes.Count; i++)
         {
-            DialogicCSharp.instance.StartDialogue(Timelines[Indexes[i]],true,false);
+            if (Timelines.Count>Indexes[i])
+            {
+                quest.StartDialogue(CheckTimelines[Indexes[i]]);
+                
+            }
         }
     }
 

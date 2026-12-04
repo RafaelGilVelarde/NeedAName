@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://cqi3tmr64djan" path="res://Resources/Moves/Enemy/Beams/Bubblebeam.tres" id="13_nwwwh"]
 [ext_resource type="Script" uid="uid://cnghiawsylwhg" path="res://Scripts/GameData/Moves/Moves.cs" id="14_d3pen"]
 [ext_resource type="Script" uid="uid://cbgw6teti2jjt" path="res://Scripts/Bases/Moves/DumyEnemyMove.cs" id="15_1oj1h"]
-[ext_resource type="Script" uid="uid://dbdef31it6o02" path="res://Scripts/Items/Consumables.cs" id="15_8voyv"]
 [ext_resource type="Script" uid="uid://btth50s6kipxf" path="res://Scripts/GameData/Characters/EnemyCharacter.cs" id="17_0bbe3"]
 [ext_resource type="Resource" uid="uid://oinvkf7tklql" path="res://Resources/CharacterBases/Enemies/Star.tres" id="17_rgooc"]
 [ext_resource type="Resource" uid="uid://bvtcpl6qec87k" path="res://Resources/Moves/Enemy/Spinning/Spin1.tres" id="18_ayio8"]
@@ -26,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://48gfi8aqt1oj" path="res://Sprites/Overworld/Objects/Water/Item.png" id="23_rakky"]
 [ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="23_yx0v1"]
 [ext_resource type="Resource" uid="uid://ccbpggt45xqro" path="res://Resources/Items/Consumable/Refresher.tres" id="25_mky88"]
-[ext_resource type="Script" uid="uid://dk7ychycyu3qr" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffect.cs" id="25_vtjq6"]
+[ext_resource type="Script" uid="uid://v1cgtdjjxke3" path="res://Scripts/Items/Items.cs" id="25_p3x5o"]
 [ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="26_p3x5o"]
 
 [sub_resource type="Resource" id="Resource_xlhq5"]
@@ -36,15 +35,15 @@ KeyIndexes = Array[String]([])
 Variants = []
 TimelineDict = Dictionary[String, Variant]({})
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_o2ajn"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rakky"]
 resource_local_to_scene = true
 size = Vector2(127, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3glbp"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yx0v1"]
 resource_local_to_scene = true
 size = Vector2(80, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwn8h"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3x5o"]
 resource_local_to_scene = true
 size = Vector2(32, 32)
 
@@ -322,16 +321,16 @@ TimelineDict = Dictionary[String, Variant]({
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
 
 [sub_resource type="Resource" id="Resource_f4lil"]
-script = ExtResource("15_8voyv")
+script = ExtResource("25_p3x5o")
 Base = ExtResource("25_mky88")
 Amount = 1
-metadata/_custom_type_script = "uid://dbdef31it6o02"
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
 
 [sub_resource type="Resource" id="Resource_0gjw0"]
 script = ExtResource("26_p3x5o")
 KeyGameID = "WaterItem1"
 Delete = true
-ItemsToGive = Array[Object]([SubResource("Resource_f4lil")])
+ItemsToGive = Array[Array]([[SubResource("Resource_f4lil")]])
 metadata/_custom_type_script = "uid://cxvl201jx7h07"
 
 [sub_resource type="Animation" id="Animation_os0gx"]
@@ -403,12 +402,6 @@ _data = {
 &"default": SubResource("Animation_os0gx")
 }
 
-[sub_resource type="Resource" id="Resource_p3x5o"]
-script = ExtResource("15_8voyv")
-Base = ExtResource("25_mky88")
-Amount = 1
-metadata/_custom_type_script = "uid://dbdef31it6o02"
-
 [node name="Map2" type="Node2D" unique_id=1709943949]
 y_sort_enabled = true
 script = ExtResource("1_fxe1b")
@@ -464,9 +457,6 @@ Sprites = []
 Colors = []
 SpokenTo = null
 
-[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0"]
-frame = 9
-
 [node name="Door" parent="." unique_id=1125064653 instance=ExtResource("6_222lk")]
 position = Vector2(416, -104)
 rotation = 1.5708
@@ -475,7 +465,7 @@ LoadPosition = Vector2(-300, 0)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
 position = Vector2(8, -3.49691e-07)
-shape = SubResource("RectangleShape2D_o2ajn")
+shape = SubResource("RectangleShape2D_rakky")
 
 [node name="Door2" parent="." unique_id=248274767 instance=ExtResource("6_222lk")]
 position = Vector2(-160, 640)
@@ -483,7 +473,7 @@ Scene = 5
 LoadPosition = Vector2(0, -168)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_3glbp")
+shape = SubResource("RectangleShape2D_yx0v1")
 
 [node name="Borders" parent="." unique_id=2102335737 instance=ExtResource("7_hw13a")]
 position = Vector2(-24, 120)
@@ -497,7 +487,7 @@ Scene = 19
 LoadPosition = Vector2(32, -592)
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_iwn8h")
+shape = SubResource("RectangleShape2D_p3x5o")
 
 [node name="Enemy Spawner" parent="." unique_id=1251075581 node_paths=PackedStringArray("detectArea") instance=ExtResource("8_aago7")]
 position = Vector2(112, 96)
@@ -529,12 +519,12 @@ polygon = PackedVector2Array(-88, -112, -96, 24, -176, 24, -176, 136, 8, 136, 8,
 position = Vector2(288, 496)
 collision_layer = 3
 
-[node name="ItemInteract" type="CollisionShape2D" parent="ItemPickup" unique_id=1502269784 node_paths=PackedStringArray("Effects", "Animator", "Sprites")]
+[node name="ItemInteract" type="CollisionShape2D" parent="ItemPickup" unique_id=1502269784 node_paths=PackedStringArray("Animator", "Sprites")]
 shape = SubResource("RectangleShape2D_nh5ac")
 script = ExtResource("22_mky88")
 TimelineGroup = Array[Object]([SubResource("Resource_3glbp")])
 PauseWhenDialogue = true
-Effects = [NodePath("Node")]
+Variables = []
 EffectResources = Array[ExtResource("23_yx0v1")]([SubResource("Resource_0gjw0")])
 Animator = NodePath("Sprite2D/AnimationPlayer")
 Sprites = []
@@ -559,13 +549,6 @@ metadata/_aseprite_wizard_config_ = {
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ItemPickup/ItemInteract/Sprite2D" unique_id=1585489557]
 libraries/ = SubResource("AnimationLibrary_o5jm4")
 autoplay = &"default"
-
-[node name="Node" type="Node" parent="ItemPickup/ItemInteract" unique_id=1099127531 node_paths=PackedStringArray("interact")]
-script = ExtResource("25_vtjq6")
-KeyGameID = "WaterItem1"
-Delete = true
-ItemsToGive = Array[Object]([SubResource("Resource_p3x5o")])
-interact = NodePath("..")
 
 [editable path="Cams"]
 [editable path="NPC"]

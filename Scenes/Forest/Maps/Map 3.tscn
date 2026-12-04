@@ -42,11 +42,11 @@ shader_parameter/top_color = Color(1, 0.16078432, 0.22745098, 1)
 shader_parameter/light_start = 0.34800001653
 shader_parameter/light_end = 0.66800003173
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyiu8"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kboke"]
 resource_local_to_scene = true
 size = Vector2(16, 122)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7688"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyiu8"]
 resource_local_to_scene = true
 size = Vector2(16, 280)
 
@@ -116,15 +116,21 @@ limit_bottom = 288
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("8_kboke")]
 position = Vector2(-864, -464)
+Scene = 6
+Area = 1
+LoadPosition = Vector2(856, 16)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_fyiu8")
+shape = SubResource("RectangleShape2D_kboke")
 
 [node name="Door2" parent="." unique_id=338743179 instance=ExtResource("8_kboke")]
 position = Vector2(928, -476)
+Scene = 1
+Area = 1
+LoadPosition = Vector2(-528, -16)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_u7688")
+shape = SubResource("RectangleShape2D_fyiu8")
 
 [node name="Borders" parent="." unique_id=1819169309 instance=ExtResource("7_xvsxe")]
 position = Vector2(456, -480)

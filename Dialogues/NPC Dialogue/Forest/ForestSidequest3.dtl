@@ -1,0 +1,10 @@
+aa
+bbb
+[signal arg="GiveQuest_0"]
+cc
+[signal arg="Sidequest3"]
+[wait time="3.5"]
+[signal arg="ChangeScene_0"]
+[wait time="1.0"]
+[signal arg="Sidequest3"]
+[wait time="4.0"]

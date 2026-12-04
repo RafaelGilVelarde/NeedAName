@@ -487,24 +487,23 @@ _data = {
 &"Cutscene4": SubResource("Animation_wal5m")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tirut"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uq7ov"]
 resource_local_to_scene = true
 size = Vector2(24, 24)
 
-[sub_resource type="Resource" id="Resource_d7n11"]
+[sub_resource type="Resource" id="Resource_uq7ov"]
 script = ExtResource("12_ccuw4")
 DialogueTimelines = Array[String](["Boss"])
-KeyIndexes = Array[String]([])
-Variants = []
-TimelineDict = null
+TimelineDict = Dictionary[String, Variant]({})
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
 
-[sub_resource type="Resource" id="Resource_4paaq"]
+[sub_resource type="Resource" id="Resource_tirut"]
+resource_local_to_scene = true
 script = ExtResource("17_uq7ov")
 BattleStartPaths = Array[String](["../OverworldController/BattleStart"])
 metadata/_custom_type_script = "uid://uv41agbbvlq5"
 
-[sub_resource type="Resource" id="Resource_6o5gn"]
+[sub_resource type="Resource" id="Resource_x1itl"]
 script = ExtResource("18_tirut")
 metadata/_custom_type_script = "uid://ddrrpguh68ss6"
 
@@ -735,9 +734,10 @@ _data = {
 script = ExtResource("18_tirut")
 metadata/_custom_type_script = "uid://ddrrpguh68ss6"
 
-[sub_resource type="Resource" id="Resource_g3va2"]
+[sub_resource type="Resource" id="Resource_q4fm3"]
+resource_local_to_scene = true
 script = ExtResource("20_uq7ov")
-ItemsToGive = null
+KeyGameID = "None"
 
 [sub_resource type="Resource" id="Resource_6ajbo"]
 script = ExtResource("17_lkv6f")
@@ -754,6 +754,7 @@ PartyFloorY = Array[float]([177.0, 177.0, 177.0, 177.0])
 EnemyFloorY = Array[float]([177.0, 177.0, 177.0, 177.0])
 BattleMusic = 4
 LoseMusic = 2
+Itemdrops = SubResource("Resource_q4fm3")
 Effects = Array[ExtResource("16_odqh0")]([SubResource("Resource_ahtky")])
 
 [sub_resource type="Resource" id="Resource_5aagx"]
@@ -815,15 +816,15 @@ EquipStats = SubResource("Resource_5aagx")
 TotalStats = SubResource("Resource_b2n85")
 AltStatus = null
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ajbo"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6o5gn"]
 resource_local_to_scene = true
 size = Vector2(22, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7n11"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahtky"]
 resource_local_to_scene = true
 size = Vector2(20, 38)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_csl6b"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3va2"]
 resource_local_to_scene = true
 size = Vector2(46.475, 59)
 
@@ -1017,11 +1018,8 @@ shape = SubResource("RectangleShape2D_airv7")
 [node name="Cutscenes" type="AnimationPlayer" parent="." unique_id=288672976]
 libraries/ = SubResource("AnimationLibrary_kwfww")
 script = ExtResource("38_5jbol")
-InitialPositions = Array[Vector2]([Vector2(116, 164), Vector2(68, 164), Vector2(-5, 168), Vector2(-105, 164)])
-InitialPositionStartIndex = Array[int]([0, 2, 0, 0])
-PositioningDurations = Array[float]([])
-CutsceneDurations = Array[float]([1.5])
-CutsceneNames = Array[String](["Cutscene1", "Cutscene2", "Cutscene3", "Cutscene4", "joke"])
+InitialPositions = Array[Array]([[Vector2(116, 164), Vector2(68, 164)], [Vector2(-5, 164), Vector2(-105, 164)], [Vector2(116, 164), Vector2(68, 164)], [Vector2(116, 164), Vector2(68, 164)]])
+CutsceneNames = Array[String](["Cutscene1", "Cutscene2", "Cutscene3", "Cutscene4"])
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1599200853]
 layer = 0
@@ -1044,17 +1042,12 @@ rotation = 3.1415927
 scale = Vector2(1, -1)
 
 [node name="CollisionShape2D" parent="Character" index="0" unique_id=1831021069]
-shape = SubResource("RectangleShape2D_tirut")
+shape = SubResource("RectangleShape2D_uq7ov")
 
-[node name="InteractShape" parent="Character" index="1" unique_id=861861049 node_paths=PackedStringArray("Effects", "Animator")]
+[node name="Battle" parent="Character" index="1" unique_id=1423866277]
 position = Vector2(0, 36)
-shape = SubResource("RectangleShape2D_tirut")
-TimelineGroup = Array[Object]([SubResource("Resource_d7n11")])
-Effects = [null, NodePath("../CutsceneInteract")]
-EffectResources = Array[ExtResource("16_odqh0")]([SubResource("Resource_4paaq"), SubResource("Resource_6o5gn")])
-Animator = NodePath("../OverworldController/AnimationPlayer")
-FacingRight = false
-Cutscene = true
+TimelineGroup = Array[Object]([SubResource("Resource_uq7ov")])
+EffectResources = Array[ExtResource("16_odqh0")]([SubResource("Resource_tirut"), SubResource("Resource_x1itl")])
 
 [node name="OverworldController" parent="Character" index="2" unique_id=1701198914 node_paths=PackedStringArray("Animator", "AnimatorTree")]
 Animator = NodePath("AnimationPlayer")
@@ -1084,7 +1077,7 @@ anim_player = NodePath("..")
 
 [node name="BattleStart" parent="Character/OverworldController" index="4" unique_id=597410356]
 scene = SubResource("Resource_6ajbo")
-EnemyCharacters = Array[float]([])
+EnemyCharacters = Array[Object]([])
 PartyPos = Array[Vector2]([Vector2(-150, 0), Vector2(-250, 0)])
 EnemyPos = Array[Vector2]([Vector2(0, -36)])
 
@@ -1095,16 +1088,16 @@ Character = SubResource("Resource_wml83")
 
 [node name="CollisionShape2D" parent="Character/BattleCharacter/Hitbox" parent_id_path=PackedInt32Array(1834513577, 440007294) index="0" unique_id=557952078]
 position = Vector2(0, 0)
-shape = SubResource("RectangleShape2D_6ajbo")
+shape = SubResource("RectangleShape2D_6o5gn")
 
 [node name="Hurtbox" parent="Character/BattleCharacter" index="1" unique_id=656277864]
 position = Vector2(-34, 33)
 
 [node name="CollisionShape2D" parent="Character/BattleCharacter/Hurtbox" index="0" unique_id=365359841]
-shape = SubResource("RectangleShape2D_d7n11")
+shape = SubResource("RectangleShape2D_ahtky")
 
 [node name="CollisionShape2D" parent="Character/BattleCharacter/Blockbox" parent_id_path=PackedInt32Array(1834513577, 172316861) index="0" unique_id=2023012338]
-shape = SubResource("RectangleShape2D_csl6b")
+shape = SubResource("RectangleShape2D_g3va2")
 
 [node name="MainSprite" parent="Character/BattleCharacter" index="3" unique_id=915002412]
 texture = ExtResource("12_c83it")

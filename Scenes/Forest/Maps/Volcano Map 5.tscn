@@ -7,15 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="5_ht6wa"]
 [ext_resource type="TileSet" uid="uid://by3v27ctnj6tn" path="res://Resources/Tilesets/Maps/Forest/ForestMap.tres" id="5_mt566"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt566"]
+resource_local_to_scene = true
+size = Vector2(16, 122)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ht6wa"]
+resource_local_to_scene = true
+size = Vector2(16, 122)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_soqt4"]
-resource_local_to_scene = true
-size = Vector2(16, 122)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_061mp"]
-resource_local_to_scene = true
-size = Vector2(16, 122)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8i0ga"]
 resource_local_to_scene = true
 size = Vector2(4, 400)
 
@@ -50,22 +50,31 @@ tile_map_data = PackedByteArray("AADk//P/AQAAAAAAAADk//T/AQAAAAAAAADk//X/AQAAAAA
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("5_ht6wa")]
 position = Vector2(-768, 64)
+Scene = 19
+Area = 1
+LoadPosition = Vector2(372, 128)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_soqt4")
+shape = SubResource("RectangleShape2D_mt566")
 
 [node name="Door2" parent="." unique_id=1479600432 instance=ExtResource("5_ht6wa")]
-position = Vector2(-840, -268)
+position = Vector2(-856, -268)
+Scene = 19
+Area = 1
+LoadPosition = Vector2(444, -132)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_061mp")
+shape = SubResource("RectangleShape2D_ht6wa")
 
 [node name="Door3" parent="." unique_id=1365181245 instance=ExtResource("5_ht6wa")]
 position = Vector2(576, -140)
+Scene = 23
+Area = 1
+LoadPosition = Vector2(-520, 12)
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
 position = Vector2(-6, 16)
-shape = SubResource("RectangleShape2D_8i0ga")
+shape = SubResource("RectangleShape2D_soqt4")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1419011063]
 z_index = -1

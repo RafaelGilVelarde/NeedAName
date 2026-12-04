@@ -1,21 +1,22 @@
-[gd_scene load_steps=5 format=3 uid="uid://b7g5dkmqek4r4"]
+[gd_scene format=3 uid="uid://b7g5dkmqek4r4"]
 
-[ext_resource type="Script" path="res://Scripts/Overworld/Interactions/InteractText.cs" id="1_lktyl"]
+[ext_resource type="Script" uid="uid://bggkcfmmxwh6y" path="res://Scripts/Overworld/Interactions/InteractText.cs" id="1_lktyl"]
 [ext_resource type="Texture2D" uid="uid://ct32indgttmby" path="res://Sprites/Overworld/NPCs/plankton.png" id="2_1rs4y"]
 [ext_resource type="PackedScene" uid="uid://duas732nrxldm" path="res://Prefabs/Animators/NPCs/Water/Plankton.tscn" id="3_3g2ry"]
+[ext_resource type="Script" uid="uid://bc5o80khg8keh" path="res://Scripts/Overworld/Setup/CheckFlagNode.cs" id="4_ssrnq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ixu"]
 
-[node name="NPC" type="StaticBody2D" groups=["Interactable"]]
+[node name="NPC" type="StaticBody2D" unique_id=1944814371 groups=["Interactable"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2048845046 node_paths=PackedStringArray("Sprites")]
 shape = SubResource("RectangleShape2D_e7ixu")
 script = ExtResource("1_lktyl")
-Timelines = Array[String](["NPC1", "NPC1"])
 PauseWhenDialogue = true
 Turn = true
+Sprites = []
 
-[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D"]
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=540339726]
 texture_filter = 1
 texture = ExtResource("2_1rs4y")
 hframes = 4
@@ -33,4 +34,9 @@ metadata/_aseprite_wizard_config_ = {
 "source": "res://Aseprites/Characters/Overworld/NPCs/Isopod.aseprite"
 }
 
-[node name="AnimationPlayer" parent="CollisionShape2D/Sprite2D" instance=ExtResource("3_3g2ry")]
+[node name="AnimationPlayer" parent="CollisionShape2D/Sprite2D" unique_id=2144689237 instance=ExtResource("3_3g2ry")]
+
+[node name="CheckFlags" type="Node" parent="." unique_id=1003066104 node_paths=PackedStringArray("MainNode")]
+script = ExtResource("4_ssrnq")
+CheckFlags = []
+MainNode = NodePath("..")

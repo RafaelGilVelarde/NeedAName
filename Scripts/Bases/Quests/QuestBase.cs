@@ -6,6 +6,7 @@ using System;
 public partial class QuestBase : Resource
 {
     [Export] public int GameID, Days;
+    [Export] public bool EndDay;
     [Export] public string Title, Description, DictKey;
     [Export] public Array<string> Logs;
     [Export] public Array<int> LogStateCheck, DayAvailability;

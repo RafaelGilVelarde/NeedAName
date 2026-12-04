@@ -1,7 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://cnmcvu3wurcq7"]
+[gd_scene format=3 uid="uid://cnmcvu3wurcq7"]
 
-[ext_resource type="Script" path="res://Scripts/Overworld/DialogicCSharp.cs" id="1_3yatr"]
+[ext_resource type="Script" uid="uid://wxqgfoxml6ax" path="res://Scripts/Overworld/DialogicCSharp.cs" id="1_3yatr"]
 
-[node name="DialogicNode" type="Node"]
+[node name="DialogicNode" type="Node" unique_id=1097338453]
 script = ExtResource("1_3yatr")
+DynamicVariables = Dictionary[String, Variant]({})
+DefaultDynamicVariables = Dictionary[String, Variant]({})
 DialogueStyles = Array[String](["res://DialogicStyles/Base.tres", "res://DialogicStyles/No-Box.tres", "res://DialogicStyles/No-Box-Dark.tres"])

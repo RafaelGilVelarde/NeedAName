@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://bbvmtunwlfmvt"]
 
 [ext_resource type="Texture2D" uid="uid://bce5fam4cder5" path="res://Sprites/Overworld/Objects/Forest/Tree.png" id="1_awp3q"]
+[ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="2_mqvtc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_534yy"]
+resource_local_to_scene = true
+size = Vector2(32, 4)
 
 [node name="Tree" type="StaticBody2D" unique_id=1579021998]
 
@@ -21,7 +26,14 @@ metadata/_aseprite_wizard_config_ = {
 }
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1046380330]
-visible = false
 polygon = PackedVector2Array(-32, 0, 32, 0, 64, 64, 16, 48, 16, 4, -16, 4, -16, 48, -64, 64)
 
+[node name="Door" parent="." unique_id=1602749411 instance=ExtResource("2_mqvtc")]
+
+[node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_534yy")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1639865197]
+
+[editable path="Door"]

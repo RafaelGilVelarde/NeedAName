@@ -69,26 +69,26 @@ tile_set = ExtResource("5_hxpan")
 
 [node name="Door" parent="TileMapLayer" unique_id=1602749411 instance=ExtResource("6_n8s8n")]
 position = Vector2(0, 384)
-Scene = null
+Scene = 18
 PlayerZIndex = null
 Area = 1
-LoadPosition = null
+LoadPosition = Vector2(0, -248)
 TransitionColor = null
 
 [node name="Door2" parent="TileMapLayer" unique_id=2076486489 instance=ExtResource("6_n8s8n")]
 position = Vector2(-132, -356)
-Scene = null
+Scene = 20
 PlayerZIndex = null
 Area = 1
-LoadPosition = null
+LoadPosition = Vector2(0, 312)
 TransitionColor = null
 
 [node name="Door3" parent="TileMapLayer" unique_id=1087191484 instance=ExtResource("6_n8s8n")]
 position = Vector2(416, 128)
-Scene = null
+Scene = 22
 PlayerZIndex = null
 Area = 1
-LoadPosition = null
+LoadPosition = Vector2(-728, 64)
 TransitionColor = null
 
 [node name="CollisionShape2D" parent="TileMapLayer/Door3" index="0" unique_id=1179102348]
@@ -96,10 +96,9 @@ shape = SubResource("RectangleShape2D_cork3")
 
 [node name="Door4" parent="TileMapLayer" unique_id=1831450632 instance=ExtResource("6_n8s8n")]
 position = Vector2(488, -132)
-Scene = null
-PlayerZIndex = null
-Area = null
-LoadPosition = null
+Scene = 22
+Area = 1
+LoadPosition = Vector2(-824, -268)
 TransitionColor = null
 
 [node name="CollisionShape2D" parent="TileMapLayer/Door4" index="0" unique_id=1179102348]

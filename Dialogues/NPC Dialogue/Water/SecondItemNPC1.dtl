@@ -1,3 +1,4 @@
+[signal]
 if {Items.ItemGiven} == false:
 	if {Items.ItemCheck} == true:
 		if {GameManager.Data.Flags.Dict["ItemNPC2Dialogue"]} == true:

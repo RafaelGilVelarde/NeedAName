@@ -35,17 +35,17 @@ TimelineDict = Dictionary[String, Variant]({
 "Key1": true
 })
 
-[sub_resource type="Resource" id="Resource_ny5ao"]
+[sub_resource type="Resource" id="Resource_lod01"]
 script = ExtResource("10_a48sp")
 Base = ExtResource("9_f7w28")
 Amount = 1
 metadata/_custom_type_script = "uid://v1cgtdjjxke3"
 
-[sub_resource type="Resource" id="Resource_34xfl"]
+[sub_resource type="Resource" id="Resource_8ggxg"]
 script = ExtResource("11_ny5ao")
 KeyGameID = "Key1"
 Delete = true
-ItemsToGive = Array[Object]([SubResource("Resource_ny5ao")])
+ItemsToGive = Array[Array]([[SubResource("Resource_lod01")]])
 metadata/_custom_type_script = "uid://cxvl201jx7h07"
 
 [node name="Map3" type="Node2D" unique_id=421062207]
@@ -153,15 +153,9 @@ polygon = PackedVector2Array(56, 8, 56, -8, -72, -8, -72, 8)
 position = Vector2(-112, -80)
 scale = Vector2(0.66, 0.66)
 
-[node name="ItemInteract" parent="StaticBody2D" index="0" unique_id=1282909236 node_paths=PackedStringArray("Effects")]
+[node name="ItemInteract" parent="StaticBody2D" index="0" unique_id=1282909236]
 TimelineGroup = Array[Object]([SubResource("Resource_2ayp2")])
-Effects = [NodePath("Item")]
-EffectResources = Array[ExtResource("10_7d0f1")]([SubResource("Resource_34xfl")])
-
-[node name="Item" parent="StaticBody2D/ItemInteract" index="1" unique_id=946507474 node_paths=PackedStringArray("interact")]
-KeyGameID = "Key1"
-ItemsToGive = Array[Object]([SubResource("Resource_ny5ao")])
-interact = NodePath("..")
+EffectResources = Array[ExtResource("10_7d0f1")]([SubResource("Resource_8ggxg")])
 
 [node name="Borders3" parent="." unique_id=1700245602 instance=ExtResource("6_jphsr")]
 position = Vector2(-240, 232)

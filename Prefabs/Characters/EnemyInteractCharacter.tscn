@@ -8,8 +8,11 @@
 [ext_resource type="Script" uid="uid://uv41agbbvlq5" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/BattleInteractEffectResource.cs" id="4_mwv0s"]
 [ext_resource type="Script" uid="uid://btth50s6kipxf" path="res://Scripts/GameData/Characters/EnemyCharacter.cs" id="5_x4fy1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_465ta"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vusf"]
 resource_local_to_scene = true
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwv0s"]
 size = Vector2(24, 24)
 
 [sub_resource type="Resource" id="Resource_x4fy1"]
@@ -18,11 +21,11 @@ script = ExtResource("4_mwv0s")
 BattleStartPaths = Array[String](["../OverworldController/BattleStart"])
 metadata/_custom_type_script = "uid://uv41agbbvlq5"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_thiy3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_465ta"]
 resource_local_to_scene = true
 size = Vector2(25, 25)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r853h"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4fy1"]
 resource_local_to_scene = true
 size = Vector2(25, 25)
 
@@ -68,7 +71,7 @@ SpDef = null
 Speed = null
 WP = null
 
-[sub_resource type="Resource" id="Resource_atgmu"]
+[sub_resource type="Resource" id="Resource_thiy3"]
 resource_local_to_scene = true
 script = ExtResource("5_x4fy1")
 Base = SubResource("Resource_xvol2")
@@ -80,30 +83,29 @@ EquipStats = SubResource("Resource_f4quo")
 TotalStats = SubResource("Resource_jv4yb")
 AltStatus = null
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_farj8"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r853h"]
 resource_local_to_scene = true
 size = Vector2(22, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6i7p4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_atgmu"]
 resource_local_to_scene = true
 size = Vector2(20, 38)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_io2ot"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_farj8"]
 resource_local_to_scene = true
 size = Vector2(46.475, 59)
 
 [node name="Character" unique_id=1834513577 groups=["Interactable"] instance=ExtResource("1_5wtff")]
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1831021069]
-shape = SubResource("RectangleShape2D_465ta")
+shape = SubResource("RectangleShape2D_8vusf")
 
-[node name="InteractShape" type="CollisionShape2D" parent="." index="1" unique_id=861861049 node_paths=PackedStringArray("Effects", "MainSprite", "Sprites")]
-shape = SubResource("RectangleShape2D_465ta")
+[node name="Battle" type="CollisionShape2D" parent="." index="1" unique_id=1423866277 node_paths=PackedStringArray("MainSprite", "Sprites")]
+shape = SubResource("RectangleShape2D_mwv0s")
 script = ExtResource("2_8vusf")
 TimelineGroup = Array[Object]([])
 PauseWhenDialogue = true
 Variables = Array[Object]([])
-Effects = [NodePath("")]
 EffectResources = Array[ExtResource("3_8vusf")]([SubResource("Resource_x4fy1")])
 MainSprite = NodePath("../OverworldController/MainSprite")
 Sprites = Array[Object]([])
@@ -115,19 +117,19 @@ Friction = 0.0
 MaxSpeed = 0.0
 
 [node name="CollisionShape2D" parent="OverworldController/Area2D" parent_id_path=PackedInt32Array(2071790070) index="0" unique_id=809018392]
-shape = SubResource("RectangleShape2D_thiy3")
+shape = SubResource("RectangleShape2D_465ta")
 
 [node name="CollisionShape2D" parent="OverworldController/Hurtbox" parent_id_path=PackedInt32Array(844753452) index="0" unique_id=301743739]
-shape = SubResource("RectangleShape2D_r853h")
+shape = SubResource("RectangleShape2D_x4fy1")
 
 [node name="BattleCharacter" parent="." index="3" unique_id=1992698993]
-Character = SubResource("Resource_atgmu")
+Character = SubResource("Resource_thiy3")
 
 [node name="CollisionShape2D" parent="BattleCharacter/Hitbox" parent_id_path=PackedInt32Array(440007294) index="0" unique_id=557952078]
-shape = SubResource("RectangleShape2D_farj8")
+shape = SubResource("RectangleShape2D_r853h")
 
 [node name="CollisionShape2D" parent="BattleCharacter/Hurtbox" parent_id_path=PackedInt32Array(656277864) index="0" unique_id=365359841]
-shape = SubResource("RectangleShape2D_6i7p4")
+shape = SubResource("RectangleShape2D_atgmu")
 
 [node name="CollisionShape2D" parent="BattleCharacter/Blockbox" parent_id_path=PackedInt32Array(172316861) index="0" unique_id=2023012338]
-shape = SubResource("RectangleShape2D_io2ot")
+shape = SubResource("RectangleShape2D_farj8")

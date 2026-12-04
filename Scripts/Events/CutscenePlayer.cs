@@ -5,9 +5,8 @@ using System.Diagnostics;
 
 public partial class CutscenePlayer : AnimationPlayer
 {
-    [Export] public Array<Vector2> InitialPositions;
-    [Export] public Array<int> InitialPositionStartIndex;
-    [Export] public Array<float> PositioningDurations, CutsceneDurations;
+    [Export] public Array<Array<Vector2>> InitialPositions;
+    //[Export] public Array<float> PositioningDurations, CutsceneDurations;
     [Export] public Array<string> CutsceneNames;
 
     public virtual void PlayAnimation(string Animation, bool ChangePos = true, float ChangePosTime = 0.2f)
@@ -28,7 +27,7 @@ public partial class CutscenePlayer : AnimationPlayer
         {
             if (ChangePos)
             {
-                Tween Move = Game.Followers[i].TweenMovement(InitialPositions[i+InitialPositionStartIndex[Index%InitialPositionStartIndex.Count]],ChangePosTime,false);
+                Tween Move = Game.Followers[i].TweenMovement(InitialPositions[Index][i],ChangePosTime,false);
                 Move.Finished+=StartScene;
             }
             else

@@ -41,7 +41,7 @@ TimelineDict = Dictionary[String, Variant]({
 "Companion1Dialogue": true
 })
 
-[sub_resource type="Resource" id="Resource_46s88"]
+[sub_resource type="Resource" id="Resource_x0dji"]
 script = ExtResource("15_fxiba")
 CharacterIndex = 3
 Party = true
@@ -56,11 +56,17 @@ metadata/_custom_type_script = "uid://euobw3kxslvo"
 [sub_resource type="Resource" id="Resource_cuiye"]
 script = ExtResource("14_rq2ds")
 character = SubResource("Resource_rq2ds")
-CheckDeleteCharacters = Array[Object]([SubResource("Resource_46s88")])
+CheckDeleteCharacters = Array[Object]([SubResource("Resource_x0dji")])
 CheckKey = Array[String](["Companion1Has"])
 CheckUnflagKey = Array[String](["Companion2Has"])
 KeyIndex = "Companion1Has"
 metadata/_custom_type_script = "uid://p06h6hjnyjj6"
+
+[sub_resource type="Resource" id="Resource_46s88"]
+script = ExtResource("15_fxiba")
+CharacterIndex = 3
+Party = true
+metadata/_custom_type_script = "uid://euobw3kxslvo"
 
 [node name="Map6" type="Node2D" unique_id=662993319]
 script = ExtResource("1_fbwph")
@@ -81,10 +87,6 @@ tile_map_data = PackedByteArray("AAADAP3/AAAAAAQAAAAEAP3/AAAEAAMAAAADAPz/AAAFAAI
 tile_set = ExtResource("1_1u4e7")
 
 [node name="Area2D" parent="." unique_id=1805295595 node_paths=PackedStringArray("Effects") instance=ExtResource("3_qdq56")]
-CheckDictKeys = Array[String](["Warning"])
-ChangeDictKeys = Array[String](["Warning"])
-CheckDictValues = [false]
-ChangeDictValues = [true]
 CheckDict = Dictionary[String, Variant]({
 "Warning": false
 })
@@ -153,7 +155,7 @@ position = Vector2(-112, 0)
 EffectResources = Array[ExtResource("9_0q2la")]([SubResource("Resource_gd8jh")])
 
 [node name="Sprite2D" parent="Heal/CollisionShape2D" index="0" unique_id=1779854913]
-frame = 8
+frame = 9
 
 [node name="FollowNPC" parent="." unique_id=498162992 instance=ExtResource("9_piu75")]
 
@@ -169,7 +171,7 @@ AnimatorTree = NodePath("AnimationPlayer/AnimationTree")
 parameters/Idle/blend_position = Vector2(-0.00287634, 0.026455)
 
 [node name="MainSprite" parent="FollowNPC/CollisionShape2D" index="1" unique_id=2144246926]
-frame = 4
+frame = 5
 
 [node name="Node" parent="FollowNPC/CollisionShape2D" index="2" unique_id=558135658]
 character = SubResource("Resource_rq2ds")

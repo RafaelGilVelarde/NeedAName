@@ -18,8 +18,7 @@ script = ExtResource("7_giy8a")
 DialogueTimelines = Array[String](["SwitchHint"])
 KeyIndexes = Array[String]([])
 Variants = []
-FlagIndexes = null
-flagTypes = null
+TimelineDict = null
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kuty4"]
 resource_local_to_scene = true
@@ -88,14 +87,12 @@ TimelineGroup = Array[Object]([SubResource("Resource_674l3")])
 TimelineGroupIndex = null
 TimelineIndex = null
 Timeline = null
+Variables = Array[Object]([])
 FacingDirection = null
 visualType = null
-Sprites = []
+Sprites = Array[Object]([])
 FacingRight = null
 SpokenTo = null
-
-[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0"]
-frame = 9
 
 [node name="Borders" parent="." unique_id=258174374 instance=ExtResource("6_75qik")]
 position = Vector2(-32, 56)

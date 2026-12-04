@@ -228,19 +228,19 @@ EquipStats = SubResource("Resource_f4quo")
 TotalStats = SubResource("Resource_en4me")
 AltStatus = null
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nu5sf"]
+resource_local_to_scene = true
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vik3x"]
+resource_local_to_scene = true
+size = Vector2(320, 32)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tnovo"]
-resource_local_to_scene = true
-size = Vector2(320, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_womua"]
-resource_local_to_scene = true
-size = Vector2(320, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubv15"]
 resource_local_to_scene = true
 size = Vector2(48, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vageo"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_womua"]
 resource_local_to_scene = true
 size = Vector2(224, 24)
 
@@ -306,10 +306,8 @@ position = Vector2(-240, -24)
 
 [node name="CollisionShape2D" parent="NPC" index="0" node_paths=PackedStringArray("Sprites")]
 TimelineGroup = Array[Object]([SubResource("Resource_m2l0g")])
-Sprites = []
-
-[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0"]
-frame = 11
+Variables = Array[Object]([])
+Sprites = Array[Object]([])
 
 [node name="ChangeLayer" parent="." unique_id=300923579 instance=ExtResource("6_blkad")]
 position = Vector2(-208, -16)
@@ -347,7 +345,7 @@ Scene = 6
 LoadPosition = Vector2(336, 0)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_tnovo")
+shape = SubResource("RectangleShape2D_nu5sf")
 
 [node name="Door2" parent="." unique_id=2077533113 instance=ExtResource("8_gkpdk")]
 position = Vector2(0, -232)
@@ -355,7 +353,7 @@ Scene = 14
 LoadPosition = Vector2(0, 168)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_womua")
+shape = SubResource("RectangleShape2D_vik3x")
 
 [node name="Door3" parent="." unique_id=1198998858 instance=ExtResource("8_gkpdk")]
 position = Vector2(-208, 232)
@@ -367,7 +365,7 @@ LayerOn = Array[int]([2])
 MaskOn = Array[int]([2])
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_ubv15")
+shape = SubResource("RectangleShape2D_tnovo")
 
 [node name="Door4" parent="." unique_id=1531668934 instance=ExtResource("8_gkpdk")]
 position = Vector2(80, 208)
@@ -376,7 +374,7 @@ LoadPosition = Vector2(32, -168)
 
 [node name="CollisionShape2D" parent="Door4" index="0" unique_id=1179102348]
 position = Vector2(-8, 8)
-shape = SubResource("RectangleShape2D_vageo")
+shape = SubResource("RectangleShape2D_womua")
 
 [node name="Area2D" parent="." unique_id=429878298 instance=ExtResource("18_jr6bq")]
 position = Vector2(136, 16)
@@ -393,6 +391,9 @@ position = Vector2(-176, -24)
 
 [node name="CollisionShape2D" parent="Heal" index="0" unique_id=1682276729]
 EffectResources = Array[ExtResource("24_nu5sf")]([SubResource("Resource_ww20k")])
+
+[node name="Sprite2D" parent="Heal/CollisionShape2D" index="0" unique_id=1779854913]
+frame = 8
 
 [editable path="Cams"]
 [editable path="NPC"]

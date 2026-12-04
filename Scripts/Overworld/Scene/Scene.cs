@@ -20,7 +20,6 @@ public partial class Scene : Node2D
         GameManager.Instance.PlayTransition(TransitionColor);
         GameManager.Instance.TransitionTween.Finished += Setup;
         YSortEnabled = true;
-        EmitSignal("_SceneLoaded");
 
         //SceneTreeTimer timer = GetTree().CreateTimer(0.8f,true,true,true);
         //timer.Timeout+=()=>Setup();
@@ -35,5 +34,6 @@ public partial class Scene : Node2D
         Game.OverworldCam.CameraParent = GetNode("./Cams");	
         Game.BattleCam.CameraParent = GetNode("./Cams");			
         GameManager.Instance.PlayAudio(BGMIndex);
+        EmitSignal("_SceneLoaded");
     }
 }

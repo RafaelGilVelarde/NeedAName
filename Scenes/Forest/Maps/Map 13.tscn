@@ -8,11 +8,11 @@
 [ext_resource type="TileSet" uid="uid://brtcbmfmqd2ma" path="res://Resources/Tilesets/Maps/Forest/ForestTrees.tres" id="6_2dcuj"]
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="7_g0fxd"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ej4v"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g0fxd"]
 resource_local_to_scene = true
 size = Vector2(122, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uqpyc"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ej4v"]
 resource_local_to_scene = true
 size = Vector2(16, 122)
 
@@ -62,15 +62,21 @@ tile_set = ExtResource("6_2dcuj")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("7_g0fxd")]
 position = Vector2(236, 256)
+Scene = 11
+Area = 1
+LoadPosition = Vector2(0, -248)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_4ej4v")
+shape = SubResource("RectangleShape2D_g0fxd")
 
 [node name="Door2" parent="." unique_id=897603522 instance=ExtResource("7_g0fxd")]
-position = Vector2(-544, -48)
+position = Vector2(-520, -48)
+Scene = 13
+Area = 1
+LoadPosition = Vector2(696, -212)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_uqpyc")
+shape = SubResource("RectangleShape2D_4ej4v")
 
 [editable path="Cams"]
 [editable path="CollisionMap"]

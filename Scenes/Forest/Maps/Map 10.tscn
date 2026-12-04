@@ -42,11 +42,11 @@ shader_parameter/top_color = Color(1, 0.16078432, 0.22745098, 1)
 shader_parameter/light_start = 0.34800001653
 shader_parameter/light_end = 0.66800003173
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_30xaw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0owps"]
 resource_local_to_scene = true
 size = Vector2(16, 122)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jipkq"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30xaw"]
 resource_local_to_scene = true
 size = Vector2(240, 16)
 
@@ -119,18 +119,27 @@ tile_set = ExtResource("8_byibp")
 
 [node name="Door2" parent="." unique_id=1602749411 instance=ExtResource("9_0owps")]
 position = Vector2(160, -352)
+Scene = 10
+Area = 1
+LoadPosition = Vector2(282, 280)
 
 [node name="Door3" parent="." unique_id=2026519449 instance=ExtResource("9_0owps")]
 position = Vector2(-896, 140)
+PlayerZIndex = 7
+Area = 1
+LoadPosition = Vector2(500, -56)
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_30xaw")
+shape = SubResource("RectangleShape2D_0owps")
 
 [node name="Door" parent="." unique_id=1406471014 instance=ExtResource("9_0owps")]
 position = Vector2(-348, -352)
+Scene = 10
+Area = 1
+LoadPosition = Vector2(-524, 280)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_jipkq")
+shape = SubResource("RectangleShape2D_30xaw")
 
 [editable path="CollisionMap"]
 [editable path="Cams"]

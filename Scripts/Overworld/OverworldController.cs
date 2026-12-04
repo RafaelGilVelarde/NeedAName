@@ -95,8 +95,9 @@ public partial class OverworldController : Node2D
 		Move.TweenProperty(Parent, "position", Position, Duration).SetTrans((Tween.TransitionType)Transition).SetEase((Tween.EaseType)Ease);
 		return Move;
 	}
-	public void SetControllable(bool control)
+	public void SetControllable(bool control,bool setCollider = true)
 	{
+		Debug.WriteLine("Setting: "+control);
 		if (!control)
 		{
 			Axis = Vector2.Zero;
@@ -105,7 +106,10 @@ public partial class OverworldController : Node2D
 			AnimatorTree.Set("parameters/conditions/Walking", false);
 		}
 		Controllable = control;
-		//OverworldCollider.Disabled = !control;
+		if (setCollider)
+		{
+			OverworldCollider.Disabled = !control;			
+		}
 	}
 	public virtual void SetLayers(int GraphicsLayer, Array<int> CollisionLayer, Array<int> CollisionMask)
 	{
@@ -120,14 +124,14 @@ public partial class OverworldController : Node2D
 	{
 		EffectAnimator.Play("Blink");
 		EnableHurtbox(false);
-		SetControllable(false);
+		SetControllable(false,false);
 
 		SceneTreeTimer Timer1 = GetTree().CreateTimer(CollisionTime,true,true);
 		SceneTreeTimer Timer2 = GetTree().CreateTimer(InvFrames,true,true);
 
 		Timer1.Timeout += () =>
 		{
-			SetControllable(true);
+			SetControllable(true,false);
 		};
 
 		Timer2.Timeout += () =>

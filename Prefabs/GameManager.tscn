@@ -93,39 +93,78 @@
 [ext_resource type="AudioStream" uid="uid://c8ya3jiodh37u" path="res://Music/BGM/Water/Area2.mp3" id="67_bbmdv"]
 [ext_resource type="AudioStream" uid="uid://dwvfqfgigy57x" path="res://Music/BGM/Start/start.mp3" id="67_vhbxj"]
 [ext_resource type="AudioStream" uid="uid://bflp06geki460" path="res://Music/BGM/Start/waves.mp3" id="68_0vpbf"]
+[ext_resource type="PackedScene" uid="uid://c5wquexcam045" path="res://Scenes/Forest/Maps/Map 7.tscn" id="68_m10eh"]
 [ext_resource type="AudioStream" uid="uid://nrni1vw328ep" path="res://Music/BGM/Battle/boss1-2.mp3" id="69_nrpw7"]
+[ext_resource type="PackedScene" uid="uid://di8oagbr7g3y3" path="res://Scenes/Forest/Maps/Map 8.tscn" id="69_txlvn"]
+[ext_resource type="PackedScene" uid="uid://icrtonx7oprr" path="res://Scenes/Forest/Maps/Map 9.tscn" id="70_ieg8u"]
+[ext_resource type="PackedScene" uid="uid://b2t154ja8qpm6" path="res://Scenes/Forest/Maps/Map 10.tscn" id="71_8fs1p"]
 [ext_resource type="PackedScene" uid="uid://brf2l8dlfayot" path="res://Prefabs/TextEffects/PrompText.tscn" id="71_chxgl"]
 [ext_resource type="PackedScene" uid="uid://hptha7fn2tp8" path="res://Prefabs/TextEffects/PrompTextBig.tscn" id="72_01esl"]
+[ext_resource type="PackedScene" uid="uid://dax5mf6v8hofc" path="res://Scenes/Forest/Maps/Map 11.tscn" id="72_bfuxm"]
+[ext_resource type="PackedScene" uid="uid://d3ioqohuxj3n7" path="res://Scenes/Forest/Maps/Map 12.tscn" id="73_s7jlh"]
+[ext_resource type="PackedScene" uid="uid://cxx7vqnus8g1y" path="res://Scenes/Forest/Maps/Map 13.tscn" id="74_rxfvf"]
+[ext_resource type="PackedScene" uid="uid://bdm3b0crilb34" path="res://Scenes/Forest/Maps/Map 14.tscn" id="75_nqg1p"]
+[ext_resource type="PackedScene" uid="uid://ck014d2auds15" path="res://Scenes/Forest/Maps/Map 15.tscn" id="76_es0yo"]
+[ext_resource type="PackedScene" uid="uid://c0kn6e0lhu2q5" path="res://Scenes/Forest/Maps/Map 16.tscn" id="77_me2i6"]
+[ext_resource type="PackedScene" uid="uid://qrduhudru0pr" path="res://Scenes/Forest/Maps/Map 17.tscn" id="78_1mxy2"]
+[ext_resource type="PackedScene" uid="uid://br6xn151wqllk" path="res://Scenes/Forest/Maps/Map 18.tscn" id="79_7ny78"]
+[ext_resource type="PackedScene" uid="uid://cvq72u8y67e8i" path="res://Scenes/Forest/Maps/Volcano Map 1.tscn" id="80_dy8k2"]
+[ext_resource type="PackedScene" uid="uid://k01wdrw470ir" path="res://Scenes/Forest/Maps/Volcano Map 2.tscn" id="81_c2fq7"]
+[ext_resource type="PackedScene" uid="uid://b714kls7vqwka" path="res://Scenes/Forest/Maps/Volcano Map 3.tscn" id="82_hdjxu"]
 [ext_resource type="Script" uid="uid://c1wi4uabu2om8" path="res://Scripts/Menu/Screens/SettingsScreen.cs" id="83_dsr41"]
+[ext_resource type="PackedScene" uid="uid://1abo1fwdj66e" path="res://Scenes/Forest/Maps/Volcano Map 4.tscn" id="83_y3gng"]
+[ext_resource type="PackedScene" uid="uid://c4l8c0a0cnmx6" path="res://Scenes/Forest/Maps/Volcano Map 5.tscn" id="84_8yt1f"]
 [ext_resource type="Script" uid="uid://bim17s3v71adb" path="res://Scripts/Menu/Buttons/LanguageButtons.cs" id="84_vc7uq"]
+[ext_resource type="PackedScene" uid="uid://dd6gjs7kh7h8b" path="res://Scenes/Forest/Maps/Volcano Map 6.tscn" id="85_b4dlu"]
 [ext_resource type="StyleBox" uid="uid://gfrc0jma8w50" path="res://Resources/Textures/MenuTextures/MenuButtonn.tres" id="85_sq82r"]
 [ext_resource type="StyleBox" uid="uid://c85ovwymvifhw" path="res://Resources/Textures/MenuTextures/MenuButtonnPressed.tres" id="86_f0o5s"]
+[ext_resource type="PackedScene" uid="uid://bdwr6wojy6s81" path="res://Scenes/Forest/Maps/Volcano Map 7.tscn" id="86_n5dya"]
+[ext_resource type="PackedScene" uid="uid://jdyc034hre2h" path="res://Scenes/Forest/Maps/Volcano Map 8.tscn" id="87_ojsq5"]
 [ext_resource type="StyleBox" uid="uid://6761vbibl56l" path="res://Resources/Textures/MenuTextures/MenuButtonnHover.tres" id="87_rbpvy"]
 [ext_resource type="PackedScene" uid="uid://pjpv7pe0n1hd" path="res://Prefabs/Audio/VolumeSettings.tscn" id="87_upy2s"]
+[ext_resource type="PackedScene" uid="uid://oy0e56hhw1e2" path="res://Scenes/Forest/Maps/Volcano Map 9.tscn" id="88_1vfm0"]
 [ext_resource type="Texture2D" uid="uid://7ede7f34xfg3" path="res://Sprites/Menu/arrow.png" id="88_n1i66"]
 [ext_resource type="StyleBox" uid="uid://dh5ihq21dauwq" path="res://Resources/Textures/MenuTextures/MenuButtonnDisabled.tres" id="88_oq1gk"]
 [ext_resource type="Texture2D" uid="uid://cxmlxfgt6xve3" path="res://Sprites/Menu/arrow-2t.png" id="88_otnp6"]
 [ext_resource type="Script" uid="uid://gxqeynlstpj8" path="res://Scripts/Overworld/FollowerLists.cs" id="88_r22xg"]
 [ext_resource type="StyleBox" uid="uid://37ofgt3ootds" path="res://Resources/Textures/MenuTextures/MenuButtonnFocus.tres" id="89_f0o5s"]
+[ext_resource type="PackedScene" uid="uid://coomobqfcgts5" path="res://Scenes/Forest/Maps/Volcano Map 10.tscn" id="89_gy7iy"]
+[ext_resource type="PackedScene" uid="uid://c7k51hrjpcbvx" path="res://Scenes/Forest/Maps/Volcano Map 11.tscn" id="90_0w2ij"]
+[ext_resource type="PackedScene" uid="uid://dtxod2lkl4jvq" path="res://Scenes/Forest/Maps/Volcano Map 12.tscn" id="91_3r2yh"]
+[ext_resource type="PackedScene" uid="uid://coe65bmkemdbn" path="res://Scenes/Forest/Maps/Volcano Map 13.tscn" id="92_qxcdh"]
+[ext_resource type="PackedScene" uid="uid://y8rbq5504sux" path="res://Scenes/Forest/Maps/Volcano Map 14.tscn" id="93_fygou"]
+[ext_resource type="PackedScene" uid="uid://wac8jwrc1jil" path="res://Scenes/Forest/Maps/MainTree1.tscn" id="94_xxics"]
+[ext_resource type="PackedScene" uid="uid://dtlviqm24u28k" path="res://Scenes/Forest/Maps/MainTree2.tscn" id="95_w03la"]
+[ext_resource type="PackedScene" uid="uid://bwq4qyvq0cqgm" path="res://Scenes/Forest/Maps/MainTree3.tscn" id="96_by3v5"]
 [ext_resource type="Texture2D" uid="uid://yhxqla6p8ami" path="res://Sprites/Menu/Main-5a.png" id="96_otnp6"]
+[ext_resource type="PackedScene" uid="uid://dhfc5jn0pvyyx" path="res://Scenes/Forest/Maps/ForestHouse1.tscn" id="97_17hn3"]
+[ext_resource type="PackedScene" uid="uid://bcl30k35ce6vi" path="res://Scenes/Forest/Maps/ForestHouse2.tscn" id="98_rql65"]
+[ext_resource type="PackedScene" uid="uid://cu8ig0ejlccd3" path="res://Scenes/Forest/Maps/tunnel.tscn" id="99_ieg8u"]
 [ext_resource type="Texture2D" uid="uid://bbj7tnho82by1" path="res://Sprites/Menu/Main-4a.png" id="101_01esl"]
 [ext_resource type="Texture2D" uid="uid://dqyclik53htef" path="res://Sprites/Menu/Main-2a.png" id="105_xbfpc"]
 [ext_resource type="Texture2D" uid="uid://w0q5vqdwbofm" path="res://Sprites/Menu/Main-a.png" id="109_aghpy"]
+[ext_resource type="Script" uid="uid://xgda4m8wgbi0" path="res://Scripts/GameData/DateManager.cs" id="143_txlvn"]
 
 [sub_resource type="Resource" id="Resource_pgs4m"]
 resource_local_to_scene = true
 script = ExtResource("2_a7det")
 Dict = Dictionary[String, Variant]({
 "BattleTutorial": false,
+"BearFight": false,
 "Boss1Win": false,
 "Companion": 0,
 "Companion1Dialogue": false,
 "Companion1Has": false,
 "Companion2Dialogue": false,
 "Companion2Has": false,
+"Date": 0,
+"Day2Start": false,
 "EnemyOrder": 0,
 "Exit18": false,
 "Exit19": false,
+"ForestSquare": false,
+"ForestStart": false,
+"HelpedForest": false,
 "Intro": false,
 "ItemNPC1Dialogue": false,
 "ItemNPC2Dialogue": false,
@@ -134,6 +173,9 @@ Dict = Dictionary[String, Variant]({
 "SidequestWater1": false,
 "SidequestWater2": false,
 "Sidequests": [null, null, null],
+"StartDayArea": 0,
+"StartDayPosition": Vector2(0, 0),
+"StartDayScene": 0,
 "TEST": false,
 "Warning": false,
 "WaterBarrier1": 0,
@@ -595,7 +637,7 @@ maps = Array[PackedScene]([ExtResource("13_m4cj7"), ExtResource("14_vfydq"), Ext
 
 [sub_resource type="Resource" id="Resource_kgea1"]
 script = ExtResource("30_mj7rj")
-maps = Array[PackedScene]([ExtResource("58_mch4m"), ExtResource("59_nesqf"), ExtResource("60_fh5il"), ExtResource("61_0k1ly"), ExtResource("62_luhyj"), ExtResource("63_chxgl")])
+maps = Array[PackedScene]([ExtResource("58_mch4m"), ExtResource("59_nesqf"), ExtResource("60_fh5il"), ExtResource("61_0k1ly"), ExtResource("62_luhyj"), ExtResource("63_chxgl"), ExtResource("68_m10eh"), ExtResource("69_txlvn"), ExtResource("70_ieg8u"), ExtResource("71_8fs1p"), ExtResource("72_bfuxm"), ExtResource("73_s7jlh"), ExtResource("74_rxfvf"), ExtResource("75_nqg1p"), ExtResource("76_es0yo"), ExtResource("77_me2i6"), ExtResource("78_1mxy2"), ExtResource("79_7ny78"), ExtResource("80_dy8k2"), ExtResource("81_c2fq7"), ExtResource("82_hdjxu"), ExtResource("83_y3gng"), ExtResource("84_8yt1f"), ExtResource("85_b4dlu"), ExtResource("86_n5dya"), ExtResource("87_ojsq5"), ExtResource("88_1vfm0"), ExtResource("89_gy7iy"), ExtResource("90_0w2ij"), ExtResource("91_3r2yh"), ExtResource("92_qxcdh"), ExtResource("93_fygou"), ExtResource("94_xxics"), ExtResource("95_w03la"), ExtResource("96_by3v5"), ExtResource("97_17hn3"), ExtResource("98_rql65"), ExtResource("99_ieg8u")])
 metadata/_custom_type_script = "uid://crimg30ug3gg2"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xbfpc"]
@@ -653,10 +695,11 @@ _data = {
 &"Transition": SubResource("Animation_qxqcl")
 }
 
-[node name="GameManager" type="Node" unique_id=1116159278 node_paths=PackedStringArray("Characters", "FollowerLists", "TransitionAnimator", "TransitionOverlay", "MainAudio")]
+[node name="GameManager" type="Node" unique_id=1116159278 node_paths=PackedStringArray("Dates", "Characters", "FollowerLists", "TransitionAnimator", "TransitionOverlay", "MainAudio")]
 script = ExtResource("1_mg7l2")
 SavePath = "C:/Users/nosoy/Documents/SavesTest"
 Saves = Array[Object]([null, null, null, null, null, null])
+Dates = NodePath("Dates")
 Data = SubResource("Resource_2cy41")
 Settings = SubResource("Resource_g78ca")
 SavesExist = null
@@ -2014,6 +2057,9 @@ CMaskList = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 AxisList = Array[Vector2]([Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 PositionList = Array[Vector2]([Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
 AuxPositionList = Array[Vector2]([Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)])
+
+[node name="Dates" type="Node" parent="." unique_id=947363825]
+script = ExtResource("143_txlvn")
 
 [editable path="Menu/Node2D/Settings/Volumes"]
 [editable path="Menu/Node2D/Settings/Volumes/MainVol"]

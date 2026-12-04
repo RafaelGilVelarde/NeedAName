@@ -11,8 +11,8 @@ public partial class FirstScene : Scene
             GameManager.Instance.StopAudio();
             EndDialogueCall = new Callable(this,MethodName.EndDialogue);
             DialogicCSharp DialogicInstance = DialogicCSharp.instance;
-            DialogicInstance.StartDialogue(Timeline,true,false);
-            DialogicInstance.DialogicRoot.Connect("timeline_ended",EndDialogueCall);
+            DialogicInstance.StartDialogue(Timeline,true,false,EndDialogueCall);
+            //DialogicInstance.DialogicRoot.Connect("timeline_ended",EndDialogueCall);
         }
         else{
             base.Setup();
@@ -20,7 +20,7 @@ public partial class FirstScene : Scene
     }
     void EndDialogue(){
         DialogicCSharp DialogicInstance = DialogicCSharp.instance;
-        DialogicInstance.DialogicRoot.Disconnect("timeline_ended",EndDialogueCall);
+        //DialogicInstance.DialogicRoot.Disconnect("timeline_ended",EndDialogueCall);
         GameManager.Instance.Data.Flags.Dict[KeyFlag] = true;
         GameManager.Instance.PlayAudio(BGMIndex);
         GameManager.Instance.controller.SetControllable(true);

@@ -19,11 +19,11 @@
 [ext_resource type="Script" uid="uid://dkopnvstsaf46" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemCheckInteractEffectResource.cs" id="15_t4qoq"]
 [ext_resource type="Script" uid="uid://c1ul7bpbioofb" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemCheckInteractEffect.cs" id="17_x7q4h"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kt8l7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6khn"]
 resource_local_to_scene = true
 size = Vector2(48, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eyjr2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4qoq"]
 resource_local_to_scene = true
 size = Vector2(128, 16)
 
@@ -39,11 +39,25 @@ TimelineDict = Dictionary[String, Variant]({
 })
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
 
-[sub_resource type="Resource" id="Resource_x7q4h"]
+[sub_resource type="Resource" id="Resource_yomqv"]
 script = ExtResource("11_6rvsl")
 Base = ExtResource("11_7otv1")
 Amount = 1
 metadata/_custom_type_script = "uid://dodbxq2rl22x"
+
+[sub_resource type="Resource" id="Resource_kt8l7"]
+script = ExtResource("10_dc5yr")
+Base = ExtResource("9_hnk1l")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_eyjr2"]
+script = ExtResource("15_t4qoq")
+TakeItems = true
+ItemsToTake = Array[Array]([[SubResource("Resource_kt8l7")]])
+KeyGameID = "SidequestWater1"
+ItemsToGive = Array[Array]([[SubResource("Resource_yomqv")]])
+metadata/_custom_type_script = "uid://dkopnvstsaf46"
 
 [sub_resource type="Resource" id="Resource_t6khn"]
 script = ExtResource("10_dc5yr")
@@ -51,13 +65,11 @@ Base = ExtResource("9_hnk1l")
 Amount = 1
 metadata/_custom_type_script = "uid://v1cgtdjjxke3"
 
-[sub_resource type="Resource" id="Resource_yomqv"]
-script = ExtResource("15_t4qoq")
-TakeItems = true
-ItemsToTake = Array[ExtResource("10_dc5yr")]([SubResource("Resource_t6khn")])
-KeyGameID = "SidequestWater1"
-ItemsToGive = Array[Object]([SubResource("Resource_x7q4h")])
-metadata/_custom_type_script = "uid://dkopnvstsaf46"
+[sub_resource type="Resource" id="Resource_x7q4h"]
+script = ExtResource("11_6rvsl")
+Base = ExtResource("11_7otv1")
+Amount = 1
+metadata/_custom_type_script = "uid://dodbxq2rl22x"
 
 [node name="Map5" type="Node2D" unique_id=1716065006]
 script = ExtResource("1_aqvd6")
@@ -118,7 +130,7 @@ LayerOn = Array[int]([2])
 MaskOn = Array[int]([2])
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_kt8l7")
+shape = SubResource("RectangleShape2D_t6khn")
 
 [node name="Door2" parent="." unique_id=1332900811 instance=ExtResource("6_5pxjj")]
 position = Vector2(0, -288)
@@ -126,7 +138,7 @@ Scene = 3
 LoadPosition = Vector2(136, 360)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_eyjr2")
+shape = SubResource("RectangleShape2D_t4qoq")
 
 [node name="Borders2" parent="." unique_id=916273373 instance=ExtResource("5_a4cwd")]
 position = Vector2(-240, -264)
@@ -137,25 +149,25 @@ polygon = PackedVector2Array(24, 8, 24, -8, -24, -8, -24, 8)
 
 [node name="NPC" type="StaticBody2D" parent="." unique_id=1719238723 groups=["Interactable"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=359203084 node_paths=PackedStringArray("Effects", "Animator", "MainSprite", "Sprites")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC" unique_id=359203084 node_paths=PackedStringArray("Animator", "MainSprite", "Sprites")]
 shape = SubResource("RectangleShape2D_e7ixu")
 script = ExtResource("8_km1im")
 TimelineGroup = Array[Object]([SubResource("Resource_t4qoq")])
 PauseWhenDialogue = true
 Turn = true
-Effects = [NodePath("Node")]
-EffectResources = Array[ExtResource("10_t6khn")]([SubResource("Resource_yomqv")])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("10_t6khn")]([SubResource("Resource_eyjr2")])
 Animator = NodePath("Sprite2D/AnimationPlayer2")
 MainSprite = NodePath("Sprite2D")
-Sprites = []
-Colors = []
+Sprites = Array[Object]([])
+Colors = Array[Object]([])
 
 [node name="Sprite2D" type="Sprite2D" parent="NPC/CollisionShape2D" unique_id=92574509]
 texture_filter = 1
 texture = ExtResource("10_gfqhf")
 hframes = 4
 vframes = 3
-frame = 10
+frame = 11
 metadata/_aseprite_wizard_config_ = {
 "keep_anim_length": false,
 "layer": "",

@@ -18,7 +18,7 @@ scenes/3/scene = ExtResource("8_6jfrg")
 [sub_resource type="TileSet" id="TileSet_efy5t"]
 sources/1 = SubResource("TileSetScenesCollectionSource_ty1wj")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbur5"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rcjvg"]
 resource_local_to_scene = true
 size = Vector2(16, 122)
 
@@ -77,12 +77,18 @@ tile_set = SubResource("TileSet_efy5t")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("9_rcjvg")]
 position = Vector2(896, 16)
+Scene = 2
+Area = 1
+LoadPosition = Vector2(-824, -464)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_qbur5")
+shape = SubResource("RectangleShape2D_rcjvg")
 
 [node name="Door2" parent="." unique_id=905500828 instance=ExtResource("9_rcjvg")]
 position = Vector2(-352, -544)
+Scene = 7
+Area = 1
+LoadPosition = Vector2(0, 184)
 
 [editable path="Cams"]
 [editable path="DataTileMap"]

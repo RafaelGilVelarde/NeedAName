@@ -2,18 +2,25 @@
 
 [ext_resource type="Script" uid="uid://bggkcfmmxwh6y" path="res://Scripts/Overworld/Interactions/InteractText.cs" id="1_arnb5"]
 [ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="2_e07kg"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="3_aoe2f"]
 [ext_resource type="Texture2D" uid="uid://ct32indgttmby" path="res://Sprites/Overworld/NPCs/plankton.png" id="3_w32nq"]
 [ext_resource type="PackedScene" uid="uid://duas732nrxldm" path="res://Prefabs/Animators/NPCs/Water/Plankton.tscn" id="4_4njn2"]
-[ext_resource type="Script" uid="uid://otnyxvff4xep" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/HealInteractEffect.cs" id="5_aoe2f"]
+[ext_resource type="Script" uid="uid://cf6tceb3r6eye" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/HealInteractEffectResource.cs" id="4_tg611"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ixu"]
 
 [sub_resource type="Resource" id="Resource_tg611"]
 script = ExtResource("2_e07kg")
 DialogueTimelines = Array[String](["Heal"])
-FlagIndexes = Array[int]([])
-flagTypes = Array[int]([])
+KeyIndexes = null
+Variants = null
+TimelineDict = null
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_n37mg"]
+resource_local_to_scene = true
+script = ExtResource("4_tg611")
+metadata/_custom_type_script = "uid://cf6tceb3r6eye"
 
 [sub_resource type="Gradient" id="Gradient_hcrw8"]
 colors = PackedColorArray(0, 0.898039, 0, 1, 1, 1, 1, 1)
@@ -41,16 +48,17 @@ color_ramp = SubResource("GradientTexture1D_626tx")
 [node name="Heal" type="StaticBody2D" unique_id=244017196 groups=["Interactable"]]
 position = Vector2(0, 32)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1682276729 node_paths=PackedStringArray("Effects", "Animator", "MainSprite", "Sprites")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1682276729 node_paths=PackedStringArray("Animator", "MainSprite", "Sprites")]
 shape = SubResource("RectangleShape2D_e7ixu")
 script = ExtResource("1_arnb5")
 TimelineGroup = Array[Object]([SubResource("Resource_tg611")])
 PauseWhenDialogue = true
 Turn = true
-Effects = [NodePath("Node")]
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("3_aoe2f")]([SubResource("Resource_n37mg")])
 Animator = NodePath("Sprite2D/AnimationPlayer")
 MainSprite = NodePath("Sprite2D")
-Sprites = []
+Sprites = Array[Object]([])
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1779854913]
 texture_filter = 1
@@ -71,9 +79,6 @@ metadata/_aseprite_wizard_config_ = {
 }
 
 [node name="AnimationPlayer" parent="CollisionShape2D/Sprite2D" unique_id=2096655735 instance=ExtResource("4_4njn2")]
-
-[node name="Node" type="Node" parent="CollisionShape2D" unique_id=1729097337]
-script = ExtResource("5_aoe2f")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1767265583]
 amount = 12

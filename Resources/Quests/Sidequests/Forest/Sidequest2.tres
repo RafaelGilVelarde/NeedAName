@@ -1,15 +1,34 @@
-[gd_resource type="Resource" script_class="QuestBase" format=3 uid="uid://kokjr03e2ece"]
+[gd_resource type="Resource" script_class="ItemCheckQuestBase" format=3 uid="uid://ubqddl2faytg"]
 
-[ext_resource type="Script" uid="uid://bi3g5girv0q5h" path="res://Scripts/Bases/Quests/QuestBase.cs" id="1_k6yk0"]
+[ext_resource type="Resource" uid="uid://5ql8hfdj1knt" path="res://Resources/Items/Key/Soul Memory.tres" id="1_2gjdb"]
+[ext_resource type="Script" uid="uid://b5d1q2u3wlf6q" path="res://Scripts/Bases/Quests/ItemCheckQuestBase.cs" id="1_k6yk0"]
+[ext_resource type="Script" uid="uid://v1cgtdjjxke3" path="res://Scripts/Items/Items.cs" id="2_2gjdb"]
+[ext_resource type="Resource" uid="uid://du1fel58q8in6" path="res://Resources/Items/Equipment/Rest Memory.tres" id="3_r2vlt"]
+
+[sub_resource type="Resource" id="Resource_fj6eu"]
+script = ExtResource("2_2gjdb")
+Base = ExtResource("1_2gjdb")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_4fol2"]
+script = ExtResource("2_2gjdb")
+Base = ExtResource("3_r2vlt")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
 
 [resource]
 script = ExtResource("1_k6yk0")
+ItemChecks = Array[Array]([[SubResource("Resource_fj6eu")], [SubResource("Resource_4fol2")]])
+Timelines = Array[String]([])
 GameID = 1
 Days = 1
+EndDay = true
 Title = "Sidequest2"
 Description = "Sidequest2Desc"
+DictKey = "Sidequests"
 Logs = Array[String]([])
 LogStateCheck = Array[int]([])
 DayAvailability = Array[int]([])
 Effects = Array[Object]([])
-metadata/_custom_type_script = "uid://bi3g5girv0q5h"
+metadata/_custom_type_script = "uid://b5d1q2u3wlf6q"

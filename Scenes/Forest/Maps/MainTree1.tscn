@@ -12,6 +12,11 @@
 [ext_resource type="Texture2D" uid="uid://b8jup8glccpab" path="res://Sprites/Overworld/Objects/Forest/MainTree-chair.png" id="10_4jqjt"]
 [ext_resource type="Texture2D" uid="uid://b2ods6hnxqm33" path="res://Sprites/Overworld/Objects/Forest/MainTree-shelf..png" id="11_e3b0u"]
 [ext_resource type="Texture2D" uid="uid://dy4pqhku1tn67" path="res://Sprites/Overworld/Objects/Forest/MainTree-shelf-back.png" id="12_4skpj"]
+[ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="13_4skpj"]
+[ext_resource type="PackedScene" uid="uid://b7g5dkmqek4r4" path="res://Prefabs/Characters/Overworld/NPCs/NPC Base.tscn" id="14_dc6on"]
+[ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="15_4bjlo"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="16_barbd"]
+[ext_resource type="Script" uid="uid://dp23t5ur43yub" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ChangeQuestInteractEffectResource.cs" id="17_tswhj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dc6on"]
 size = Vector2(114, 55)
@@ -24,6 +29,20 @@ size = Vector2(196, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3b0u"]
 size = Vector2(230, 40)
+
+[sub_resource type="Resource" id="Resource_qvvls"]
+script = ExtResource("15_4bjlo")
+DialogueTimelines = Array[String](["ForestNPC6"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_gvsmf"]
+script = ExtResource("17_tswhj")
+QuestKey = Array[String](["Sidequests"])
+QuestInt = Array[int]([2])
+QuestState = Array[int]([4])
+SetComplete = Array[bool]([])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
 
 [node name="Node2D" type="Node2D" unique_id=638134504]
 y_sort_enabled = true
@@ -222,6 +241,39 @@ visible = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MainTreeShelfBack3/StaticBody2D" unique_id=2049012790]
 shape = SubResource("RectangleShape2D_e3b0u")
 
+[node name="Door" parent="." unique_id=1602749411 instance=ExtResource("13_4skpj")]
+position = Vector2(0, 344)
+Scene = 1
+Area = 1
+LoadPosition = Vector2(-8, -260)
+
+[node name="Door2" parent="." unique_id=1069845912 instance=ExtResource("13_4skpj")]
+position = Vector2(0, -260)
+Scene = 33
+Area = 1
+LoadPosition = Vector2(0, 176)
+
+[node name="Door3" parent="." unique_id=967330331 instance=ExtResource("13_4skpj")]
+position = Vector2(432, -280)
+Scene = 34
+Area = 1
+LoadPosition = Vector2(-100, 175)
+
+[node name="NPC" parent="." unique_id=96044457 instance=ExtResource("14_dc6on")]
+position = Vector2(-252, 4)
+
+[node name="NPC2" parent="." unique_id=198136468 instance=ExtResource("14_dc6on")]
+position = Vector2(-332, 180)
+
+[node name="CollisionShape2D" parent="NPC2" index="0" unique_id=2048845046]
+TimelineGroup = Array[Object]([SubResource("Resource_qvvls")])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("16_barbd")]([SubResource("Resource_gvsmf")])
+
+[node name="Sprite2D" parent="NPC2/CollisionShape2D" index="0" unique_id=540339726]
+frame = 10
+
 [editable path="Cams"]
 [editable path="DataTileMap"]
 [editable path="Borders"]
+[editable path="NPC2"]

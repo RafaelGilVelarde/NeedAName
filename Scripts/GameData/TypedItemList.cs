@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 public partial class TypedItemList : Resource
 {
     [Export] public Array<Items> items;
-    [Signal] public delegate void _ItemAddedEventHandler();
+    [Signal] public delegate void _ItemAddedEventHandler(Variant item, bool changed);
 
     public void AddItem(Items item){
         bool ItemExists = false;
@@ -26,7 +26,7 @@ public partial class TypedItemList : Resource
         else{
             items.Add(item);
         }
-        EmitSignal_ItemAdded();
+        EmitSignal_ItemAdded(item,true);
     }
 
 }

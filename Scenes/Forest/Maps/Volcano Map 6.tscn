@@ -8,11 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://bi2s4om1jkhk8" path="res://icon.svg" id="6_qww50"]
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="7_j3seu"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_54ss4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3seu"]
 resource_local_to_scene = true
 size = Vector2(16, 500)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2n45"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54ss4"]
 resource_local_to_scene = true
 size = Vector2(16, 122)
 
@@ -130,21 +130,33 @@ tile_set = ExtResource("5_4y6k2")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("7_j3seu")]
 position = Vector2(-576, 12)
+Scene = 22
+Area = 1
+LoadPosition = Vector2(524, -140)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_54ss4")
+shape = SubResource("RectangleShape2D_j3seu")
 
 [node name="Door2" parent="." unique_id=972731285 instance=ExtResource("7_j3seu")]
 position = Vector2(-32, 576)
+Scene = 27
+Area = 1
+LoadPosition = Vector2(0, -148)
 
 [node name="Door3" parent="." unique_id=1482583744 instance=ExtResource("7_j3seu")]
 position = Vector2(1408, 208)
+Scene = 31
+Area = 1
+LoadPosition = Vector2(0, 292)
 
 [node name="Door4" parent="." unique_id=1442533838 instance=ExtResource("7_j3seu")]
 position = Vector2(1568, -192)
+Scene = 24
+Area = 1
+LoadPosition = Vector2(-312, 224)
 
 [node name="CollisionShape2D" parent="Door4" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_g2n45")
+shape = SubResource("RectangleShape2D_54ss4")
 
 [editable path="CollisionMap"]
 [editable path="Cams"]

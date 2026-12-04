@@ -5,9 +5,120 @@
 [ext_resource type="Texture2D" uid="uid://ct0os0tgl3s1b" path="res://Sprites/DefaultSquare.png" id="3_s8j6m"]
 [ext_resource type="PackedScene" uid="uid://djo2i1fcdq2s" path="res://Prefabs/Camera/Cameras.tscn" id="4_yp1e1"]
 [ext_resource type="PackedScene" uid="uid://cct1pnwomkbfr" path="res://Prefabs/Overworld/DataTileMap.tscn" id="5_jm52b"]
+[ext_resource type="Script" uid="uid://bc5o80khg8keh" path="res://Scripts/Overworld/Setup/CheckFlagNode.cs" id="6_6fokr"]
+[ext_resource type="Script" uid="uid://elvqtvvfkf86" path="res://Scripts/Events/CutscenePlayer.cs" id="6_uwq2q"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="8_4wtyq"]
+[ext_resource type="Script" uid="uid://bw4nrvy4lspmm" path="res://Scripts/GameData/CheckFlags.cs" id="8_jujjt"]
+[ext_resource type="Script" uid="uid://c8211jt3rhuhk" path="res://Scripts/Overworld/Setup/CheckFlagEffects/CheckFlagEffects.cs" id="8_uwq2q"]
+[ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="9_hfj63"]
+[ext_resource type="Script" uid="uid://doc3veuy6hu47" path="res://Scripts/DialogueVariables.cs" id="10_7mtll"]
+[ext_resource type="Script" uid="uid://cn3y4muq4qcdr" path="res://Scripts/Overworld/Scene/ChangeSceneResource.cs" id="10_msts5"]
+[ext_resource type="Script" uid="uid://bs63d2m304xpm" path="res://Scripts/Overworld/Setup/CheckFlagEffects/StartTimelineFlagEffect.cs" id="11_61o75"]
+[ext_resource type="Script" uid="uid://dtylhgv1medjy" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ChangeSceneInteractEffectResource.cs" id="11_pkyl2"]
+[ext_resource type="Script" uid="uid://ddrrpguh68ss6" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/CutsceneInteractEffectResource.cs" id="12_msts5"]
+[ext_resource type="Script" uid="uid://chn0fjulxqygf" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/SetVariableManuallyInteractEffectResource.cs" id="14_kj7c7"]
+[ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="16_msts5"]
 
-[node name="Node2D" type="Node2D" unique_id=767291747]
+[sub_resource type="Animation" id="Animation_msts5"]
+resource_name = "Cutscene_0"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Party 0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 136)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Party 0/OverworldController:Axis")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pkyl2"]
+_data = {
+&"Cutscene_0": SubResource("Animation_msts5")
+}
+
+[sub_resource type="Resource" id="Resource_f20ci"]
+script = ExtResource("8_jujjt")
+KeyIndex = "ForestStart"
+Result = false
+metadata/_custom_type_script = "uid://bw4nrvy4lspmm"
+
+[sub_resource type="Resource" id="Resource_jujjt"]
+script = ExtResource("10_msts5")
+Position = Vector2(136, -108)
+Scene = 5
+Area = 1
+LayerOn = Array[int]([1])
+MaskOn = Array[int]([1])
+metadata/_custom_type_script = "uid://cn3y4muq4qcdr"
+
+[sub_resource type="Resource" id="Resource_kj7c7"]
+script = ExtResource("10_msts5")
+Position = Vector2(1432, -108)
+Area = 1
+LayerOn = Array[int]([1])
+MaskOn = Array[int]([1])
+metadata/_custom_type_script = "uid://cn3y4muq4qcdr"
+
+[sub_resource type="Resource" id="Resource_xigaj"]
+script = ExtResource("10_msts5")
+Position = Vector2(560, -16)
+Scene = 2
+Area = 1
+LayerOn = Array[int]([1])
+MaskOn = Array[int]([1])
+metadata/_custom_type_script = "uid://cn3y4muq4qcdr"
+
+[sub_resource type="Resource" id="Resource_4s3vi"]
+script = ExtResource("11_pkyl2")
+Scene = Array[Object]([SubResource("Resource_jujjt"), SubResource("Resource_kj7c7"), SubResource("Resource_xigaj")])
+metadata/_custom_type_script = "uid://dtylhgv1medjy"
+
+[sub_resource type="Resource" id="Resource_pkyl2"]
+script = ExtResource("12_msts5")
+metadata/_custom_type_script = "uid://ddrrpguh68ss6"
+
+[sub_resource type="Resource" id="Resource_knyw3"]
+script = ExtResource("14_kj7c7")
+ManualChange = Dictionary[String, Variant]({
+"ForestStart": true
+})
+metadata/_custom_type_script = "uid://chn0fjulxqygf"
+
+[sub_resource type="Resource" id="Resource_uwq2q"]
+script = ExtResource("9_hfj63")
+DialogueTimelines = Array[String](["ForestCutscene1"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_msts5"]
+script = ExtResource("11_61o75")
+Timelines = SubResource("Resource_uwq2q")
+Effects = Array[ExtResource("8_4wtyq")]([SubResource("Resource_4s3vi"), SubResource("Resource_pkyl2"), SubResource("Resource_knyw3")])
+metadata/_custom_type_script = "uid://bs63d2m304xpm"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jujjt"]
+resource_local_to_scene = true
+size = Vector2(122, 16)
+
+[node name="Node2D" type="Node2D" unique_id=767291747 node_paths=PackedStringArray("CutsceneAnimator")]
 script = ExtResource("1_bfici")
+CutsceneAnimator = NodePath("Cutscenes")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=779108674]
 
@@ -51,5 +162,29 @@ visible = false
 [node name="TileMapLayer" parent="DataTileMap" index="0" unique_id=1095332286]
 tile_map_data = PackedByteArray("AAD8//v/AQAAAAAAAAD8//z/AQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAD8////AQAAAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wMAAQAAAAAAAAD8/wQAAQAAAAAAAAD9//v/AQAAAAAAAAD9//z/AQAAAAAAAAD9//3/AQAAAAAAAAD9//7/AQAAAAAAAAD9////AQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD9/wQAAQAAAAAAAAD+//v/AQAAAAAAAAD+//z/AQAAAAAAAAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wQAAQAAAAAAAAD///v/AQAAAAAAAAD///z/AQAAAAAAAAD///3/AQAAAAAAAAD///7/AQAAAAAAAAD/////AQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAD//wQAAQAAAAAAAAAAAPv/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAABAPv/AQAAAAAAAAABAPz/AQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAACAPv/AQAAAAAAAAACAPz/AQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAADAPv/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAA=")
 
+[node name="Cutscenes" type="AnimationPlayer" parent="." unique_id=2128248593]
+libraries/ = SubResource("AnimationLibrary_pkyl2")
+script = ExtResource("6_uwq2q")
+InitialPositions = Array[Array]([[Vector2(0, 0), Vector2(0, 0)]])
+CutsceneNames = Array[String](["Cutscene_0"])
+
+[node name="Start" type="Node" parent="." unique_id=649852328 node_paths=PackedStringArray("MainNode")]
+script = ExtResource("6_6fokr")
+CheckFlags = Array[Object]([SubResource("Resource_f20ci")])
+MainNode = NodePath("Node2D")
+CheckEffects = Array[ExtResource("8_uwq2q")]([SubResource("Resource_msts5")])
+
+[node name="Node2D" type="Node2D" parent="Start" unique_id=892385036]
+
+[node name="Door" parent="." unique_id=1602749411 instance=ExtResource("16_msts5")]
+position = Vector2(0, 156)
+Scene = 5
+Area = 1
+LoadPosition = Vector2(136, -108)
+
+[node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
+shape = SubResource("RectangleShape2D_jujjt")
+
 [editable path="Cams"]
 [editable path="DataTileMap"]
+[editable path="Door"]

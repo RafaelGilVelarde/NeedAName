@@ -31,7 +31,7 @@ public partial class PuzzleCheck : Node
         Aux._DictFlagsChanged-=CheckDict;
     }
 
-    public virtual void CheckDict(string Key, bool Changed){
+    public virtual void CheckDict(Variant Key, bool Changed){
         Debug.WriteLine("Checkng dict");
     }
     public virtual void ActivateEffect(){

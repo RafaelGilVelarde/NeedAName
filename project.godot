@@ -21,7 +21,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-run/main_scene="res://Scenes/MainMenu.tscn"
+run/main_scene="uid://brf1kg03d66t7"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="NaNGameRun"
 config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
@@ -127,8 +127,10 @@ directories/dtl_directory={
 "FirstItemNPC2": "res://Dialogues/NPC Dialogue/Water/FirstItemNPC2.dtl",
 "FirstItemNPC3": "res://Dialogues/NPC Dialogue/Water/FirstItemNPC3.dtl",
 "FirstScene": "res://Dialogues/Scene Dialogue/FirstScene.dtl",
+"ForestCutscene1": "res://Dialogues/Scene Dialogue/Forest/ForestCutscene1.dtl",
 "ForestSidequest1": "res://Dialogues/NPC Dialogue/Forest/ForestSidequest1.dtl",
 "ForestSidequest2": "res://Dialogues/NPC Dialogue/Forest/ForestSidequest2.dtl",
+"ForestSidequest3": "res://Dialogues/NPC Dialogue/Forest/ForestSidequest3.dtl",
 "ForestTestSidequest": "res://Dialogues/Scene Dialogue/Forest/ForestTestSidequest.dtl",
 "Heal": "res://Dialogues/Heal.dtl",
 "IntroCutscene": "res://Dialogues/Scene Dialogue/IntroCutscene.dtl",

@@ -20,8 +20,9 @@ public partial class EnemyOrderPuzzle: PuzzleCheck
         /*instance = this;
         GameManager.Instance.Data.Flags._PuzzleFlagsIntChanged+=EnemyDefeated;*/
     }
-    public override void CheckDict(string Key, bool Changed)
+    public override void CheckDict(Variant KeyVar, bool Changed)
     {
+        string Key = (string)KeyVar;
         Flags flags = GameManager.Instance.Data.Flags;
         if(Key == KeyIndex){
             if((int)flags.Dict[Key] == TotalEnemies && Changed){
@@ -34,7 +35,7 @@ public partial class EnemyOrderPuzzle: PuzzleCheck
     {
         GameManager.Instance.Data.Flags.ChangeDictFlag(ChangeKeyIndex,ChangeValue);
         DialogicCSharp Dialog=DialogicCSharp.instance;
-        Dialog.StartDialogue("PuzzleComplete",true,false);
+        Dialog.StartDialogue("PuzzleComplete",true,false,new Callable());
     }
 
 

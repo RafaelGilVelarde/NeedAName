@@ -8,15 +8,96 @@
 [ext_resource type="PackedScene" uid="uid://b7g5dkmqek4r4" path="res://Prefabs/Characters/Overworld/NPCs/NPC Base.tscn" id="6_6irfi"]
 [ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="7_utw24"]
 [ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="8_japeg"]
-[ext_resource type="Resource" uid="uid://kokjr03e2ece" path="res://Resources/Quests/Sidequests/Forest/Sidequest2.tres" id="9_o6a14"]
+[ext_resource type="Resource" uid="uid://ubqddl2faytg" path="res://Resources/Quests/Sidequests/Forest/Sidequest2.tres" id="9_o6a14"]
 [ext_resource type="Script" uid="uid://bfdd2cgvdp2u5" path="res://Scripts/Overworld/Interactions/InteractionResources/Quests/Quest.cs" id="10_36v60"]
 [ext_resource type="Script" uid="uid://gt343gatd8ao" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/GiveSidequestInteractEffectResource.cs" id="11_7fq10"]
+[ext_resource type="Resource" uid="uid://ccbpggt45xqro" path="res://Resources/Items/Consumable/Refresher.tres" id="12_japeg"]
+[ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="12_yc5gx"]
+[ext_resource type="Script" uid="uid://v1cgtdjjxke3" path="res://Scripts/Items/Items.cs" id="13_o6a14"]
+[ext_resource type="Script" uid="uid://dkopnvstsaf46" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemCheckInteractEffectResource.cs" id="14_36v60"]
+[ext_resource type="Resource" uid="uid://b0u10v1376rb0" path="res://Resources/Items/Equipment/Loud Memory.tres" id="14_o6a14"]
+[ext_resource type="Resource" uid="uid://5ql8hfdj1knt" path="res://Resources/Items/Key/Soul Memory.tres" id="15_7fq10"]
+[ext_resource type="Resource" uid="uid://du1fel58q8in6" path="res://Resources/Items/Equipment/Rest Memory.tres" id="16_yqfia"]
+[ext_resource type="Script" uid="uid://dp23t5ur43yub" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ChangeQuestInteractEffectResource.cs" id="18_yqfia"]
+
+[sub_resource type="Resource" id="Resource_kvkgv"]
+script = ExtResource("7_utw24")
+DialogueTimelines = Array[String](["ForestSidequest2"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_7fq10"]
+script = ExtResource("10_36v60")
+Base = ExtResource("9_o6a14")
+CompletedQuestStates = Array[int]([])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_yqfia"]
+script = ExtResource("11_7fq10")
+quest = Array[Object]([SubResource("Resource_7fq10")])
+metadata/_custom_type_script = "uid://gt343gatd8ao"
+
+[sub_resource type="Resource" id="Resource_c0420"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("12_japeg")
+Amount = 3
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_rh2mh"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("15_7fq10")
+Amount = 3
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_oqcti"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("16_yqfia")
+Amount = 4
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_e7syj"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("14_o6a14")
+Amount = 3
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_36v60"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("14_o6a14")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_pgtwi"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("15_7fq10")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_bae8h"]
+script = ExtResource("13_o6a14")
+Base = ExtResource("16_yqfia")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_2ouwu"]
+script = ExtResource("14_36v60")
+TakeItems = true
+ItemsToTake = Array[Array]([[SubResource("Resource_pgtwi")], [SubResource("Resource_bae8h")]])
+KeyGameID = "WaterItem2"
+ItemsToGive = Array[Array]([[SubResource("Resource_c0420"), SubResource("Resource_rh2mh"), SubResource("Resource_oqcti"), SubResource("Resource_e7syj")], [SubResource("Resource_36v60")]])
+metadata/_custom_type_script = "uid://dkopnvstsaf46"
+
+[sub_resource type="Resource" id="Resource_o71cr"]
+script = ExtResource("18_yqfia")
+QuestKey = Array[String](["Sidequests", "Sidequests"])
+QuestInt = Array[int]([1, 1])
+QuestState = Array[int]([2, 3])
+SetComplete = Array[bool]([true, true])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
 
 [sub_resource type="Resource" id="Resource_k2y8e"]
 script = ExtResource("7_utw24")
-DialogueTimelines = Array[String](["ForestSidequest1"])
-KeyIndexes = Array[String]([])
-Variants = []
+DialogueTimelines = Array[String](["ForestSidequest2"])
 TimelineDict = Dictionary[String, Variant]({})
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
 
@@ -29,7 +110,6 @@ metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
 [sub_resource type="Resource" id="Resource_6b0jj"]
 script = ExtResource("11_7fq10")
 quest = Array[Object]([SubResource("Resource_bmaxu")])
-DictKey = "Sidequest"
 metadata/_custom_type_script = "uid://gt343gatd8ao"
 
 [node name="Node2D" type="Node2D" unique_id=767291747]
@@ -80,24 +160,30 @@ tile_map_data = PackedByteArray("AAD8//v/AQAAAAAAAAD8//z/AQAAAAAAAAD8//3/AQAAAAA
 [node name="NPC" parent="." unique_id=2062534211 instance=ExtResource("6_6irfi")]
 position = Vector2(0, -4)
 
-[node name="CollisionShape2D" parent="NPC" index="0" node_paths=PackedStringArray("Sprites")]
-TimelineGroup = Array[Object]([SubResource("Resource_k2y8e")])
-EffectResources = Array[ExtResource("8_japeg")]([SubResource("Resource_6b0jj")])
-Sprites = []
+[node name="CollisionShape2D" parent="NPC" index="0" unique_id=2048845046]
+TimelineGroup = Array[Object]([SubResource("Resource_kvkgv")])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("8_japeg")]([SubResource("Resource_yqfia"), SubResource("Resource_2ouwu"), SubResource("Resource_o71cr")])
+Colors = Array[Object]([])
 
-[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0"]
-frame = 11
+[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0" unique_id=540339726]
+frame = 10
 
 [node name="NPC2" parent="." unique_id=1371965137 instance=ExtResource("6_6irfi")]
 position = Vector2(-52, -4)
 
-[node name="CollisionShape2D" parent="NPC2" index="0" node_paths=PackedStringArray("Sprites")]
+[node name="CollisionShape2D" parent="NPC2" index="0" unique_id=2048845046]
 TimelineGroup = Array[Object]([SubResource("Resource_k2y8e")])
+Variables = Array[Object]([])
 EffectResources = Array[ExtResource("8_japeg")]([SubResource("Resource_6b0jj")])
-Sprites = []
 
-[node name="Sprite2D" parent="NPC2/CollisionShape2D" index="0"]
-frame = 9
+[node name="Sprite2D" parent="NPC2/CollisionShape2D" index="0" unique_id=540339726]
+frame = 10
+
+[node name="Door" parent="." unique_id=1602749411 instance=ExtResource("12_yc5gx")]
+position = Vector2(0, 156)
+Area = 1
+LoadPosition = Vector2(1184, -292)
 
 [editable path="Cams"]
 [editable path="DataTileMap"]

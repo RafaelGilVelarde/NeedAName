@@ -58,17 +58,21 @@ public partial class AICharacter : BattleCharacter
         base.Die();
         int Aux = 0;
         Array<EnemyDrops> Drops = ((EnemyCharacterBase)Character.Base).Drops;
-        if (Drops.Count > 0)
+        if(Drops != null)
         {
-            if (Character.Minced)
+            if (Drops.Count > 0)
             {
-                Aux = 1;
+                if (Character.Minced)
+                {
+                    Aux = 1;
+                }
+                else
+                {
+                    Aux = Character.PreviousStatus.Base.GameID;
+                }
+            BattleManager.instance.Scene.Itemdrops?.ItemsToGive?[0].Add(Drops[Aux].ChooseDrop());
             }
-            else
-            {
-                Aux = Character.PreviousStatus.Base.GameID;
-            }
+            
         }
-        BattleManager.instance.Scene.Itemdrops.ItemsToGive.Add(Drops[Aux].ChooseDrop());
     }
 }

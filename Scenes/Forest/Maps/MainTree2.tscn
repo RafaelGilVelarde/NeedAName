@@ -5,9 +5,175 @@
 [ext_resource type="PackedScene" uid="uid://djo2i1fcdq2s" path="res://Prefabs/Camera/Cameras.tscn" id="2_cvu0n"]
 [ext_resource type="PackedScene" uid="uid://cct1pnwomkbfr" path="res://Prefabs/Overworld/DataTileMap.tscn" id="4_ka664"]
 [ext_resource type="PackedScene" uid="uid://dq6edj6l6xo0c" path="res://Prefabs/Overworld/borders.tscn" id="5_ka664"]
+[ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="5_nuw2f"]
+[ext_resource type="PackedScene" uid="uid://0227y1s8gwy7" path="res://Prefabs/Overworld/Events/BaseEventArea.tscn" id="7_twlrh"]
+[ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="8_d6tac"]
+[ext_resource type="Script" uid="uid://ddrrpguh68ss6" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/CutsceneInteractEffectResource.cs" id="9_flbi2"]
+[ext_resource type="Script" uid="uid://uv41agbbvlq5" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/BattleInteractEffectResource.cs" id="10_h3lk2"]
+[ext_resource type="PackedScene" uid="uid://b7g5dkmqek4r4" path="res://Prefabs/Characters/Overworld/NPCs/NPC Base.tscn" id="11_1i5pi"]
+[ext_resource type="PackedScene" uid="uid://do4leaba862pv" path="res://Prefabs/Characters/EnemyInteractCharacter.tscn" id="11_flbi2"]
+[ext_resource type="Script" uid="uid://bw4nrvy4lspmm" path="res://Scripts/GameData/CheckFlags.cs" id="12_24y6d"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="12_wbhp1"]
+[ext_resource type="Script" uid="uid://dp23t5ur43yub" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ChangeQuestInteractEffectResource.cs" id="13_24y6d"]
+[ext_resource type="Script" uid="uid://chn0fjulxqygf" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/SetVariableManuallyInteractEffectResource.cs" id="13_jx7lr"]
+[ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="13_nk58u"]
+[ext_resource type="Script" uid="uid://c8211jt3rhuhk" path="res://Scripts/Overworld/Setup/CheckFlagEffects/CheckFlagEffects.cs" id="13_t75hq"]
+[ext_resource type="Script" uid="uid://doywdupf227lj" path="res://Scripts/Overworld/Setup/CheckFlagEffects/MoveFlagEffect.cs" id="14_738nt"]
+[ext_resource type="Script" uid="uid://bfdd2cgvdp2u5" path="res://Scripts/Overworld/Interactions/InteractionResources/Quests/Quest.cs" id="14_o5l6b"]
+[ext_resource type="Script" uid="uid://dfby5c7iu111y" path="res://Scripts/Battle/Battle Scenes/BattleScene.cs" id="14_qupjx"]
+[ext_resource type="Script" uid="uid://dkb1hq6bn1jwq" path="res://Scripts/Bases/Characters/CharacterBase.cs" id="15_jx7lr"]
+[ext_resource type="Script" uid="uid://gt343gatd8ao" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/GiveSidequestInteractEffectResource.cs" id="15_l2mus"]
+[ext_resource type="Script" uid="uid://gxymflr1xik3" path="res://Scripts/GameData/Characters/Stats.cs" id="16_o5l6b"]
+[ext_resource type="Script" uid="uid://btth50s6kipxf" path="res://Scripts/GameData/Characters/EnemyCharacter.cs" id="17_l2mus"]
 
-[node name="Node2D" type="Node2D" unique_id=357956620]
+[sub_resource type="Resource" id="Resource_mh8av"]
+script = ExtResource("8_d6tac")
+DialogueTimelines = Array[String](["BearFight"])
+TimelineDict = Dictionary[String, Variant]({})
+
+[sub_resource type="Resource" id="Resource_rpshr"]
+script = ExtResource("9_flbi2")
+metadata/_custom_type_script = "uid://ddrrpguh68ss6"
+
+[sub_resource type="Resource" id="Resource_1wqke"]
+script = ExtResource("10_h3lk2")
+BattleStartPaths = Array[String](["../Character/OverworldController/BattleStart"])
+metadata/_custom_type_script = "uid://uv41agbbvlq5"
+
+[sub_resource type="Resource" id="Resource_t75hq"]
+script = ExtResource("13_24y6d")
+QuestKey = Array[String](["Mainquests"])
+QuestInt = Array[int]([0])
+QuestState = Array[int]([5])
+SetComplete = Array[bool]([true])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_wh3if"]
+script = ExtResource("12_24y6d")
+KeyIndex = "BearFight"
+Result = true
+metadata/_custom_type_script = "uid://bw4nrvy4lspmm"
+
+[sub_resource type="Resource" id="Resource_4s2dp"]
+script = ExtResource("14_738nt")
+metadata/_custom_type_script = "uid://doywdupf227lj"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24y6d"]
+resource_local_to_scene = true
+size = Vector2(24, 24)
+
+[sub_resource type="Resource" id="Resource_utswu"]
+resource_local_to_scene = true
+script = ExtResource("10_h3lk2")
+BattleStartPaths = Array[String](["../OverworldController/BattleStart"])
+metadata/_custom_type_script = "uid://uv41agbbvlq5"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gej3"]
+resource_local_to_scene = true
+size = Vector2(25, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtf7a"]
+resource_local_to_scene = true
+size = Vector2(25, 25)
+
+[sub_resource type="Resource" id="Resource_738nt"]
+script = ExtResource("13_jx7lr")
+ManualChange = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://chn0fjulxqygf"
+
+[sub_resource type="Resource" id="Resource_bxc57"]
+script = ExtResource("14_o5l6b")
+CompletedQuestStates = Array[int]([])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_oqwum"]
+script = ExtResource("15_l2mus")
+quest = Array[Object]([SubResource("Resource_bxc57")])
+metadata/_custom_type_script = "uid://gt343gatd8ao"
+
+[sub_resource type="Resource" id="Resource_kmqhb"]
+resource_local_to_scene = true
+script = ExtResource("13_nk58u")
+KeyGameID = "None"
+
+[sub_resource type="Resource" id="Resource_1g3u4"]
+resource_local_to_scene = true
+script = ExtResource("14_qupjx")
+PartyFloorY = null
+EnemyFloorY = null
+BattleMusic = 1
+Itemdrops = SubResource("Resource_kmqhb")
+Effects = Array[ExtResource("12_wbhp1")]([SubResource("Resource_738nt"), SubResource("Resource_oqwum")])
+
+[sub_resource type="Resource" id="Resource_xvol2"]
+script = ExtResource("15_jx7lr")
+MoveSFX = null
+HitSFX = null
+EffectLists = null
+
+[sub_resource type="Resource" id="Resource_f4quo"]
+script = ExtResource("16_o5l6b")
+Lv = null
+MaxHP = null
+HP = null
+Atk = null
+Def = null
+SpAtk = null
+SpDef = null
+Speed = null
+WP = null
+
+[sub_resource type="Resource" id="Resource_jv4yb"]
+script = ExtResource("16_o5l6b")
+Lv = null
+MaxHP = null
+HP = null
+Atk = null
+Def = null
+SpAtk = null
+SpDef = null
+Speed = null
+WP = null
+
+[sub_resource type="Resource" id="Resource_q0c02"]
+script = ExtResource("16_o5l6b")
+Lv = null
+MaxHP = null
+HP = null
+Atk = null
+Def = null
+SpAtk = null
+SpDef = null
+Speed = null
+WP = null
+
+[sub_resource type="Resource" id="Resource_lsphv"]
+resource_local_to_scene = true
+script = ExtResource("17_l2mus")
+Base = SubResource("Resource_xvol2")
+Moves = Array[Object]([])
+items = Array[Object]([])
+Equipment = Array[Object]([])
+stats = SubResource("Resource_q0c02")
+EquipStats = SubResource("Resource_f4quo")
+TotalStats = SubResource("Resource_jv4yb")
+AltStatus = null
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhrtg"]
+resource_local_to_scene = true
+size = Vector2(22, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o4xyc"]
+resource_local_to_scene = true
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_elwgn"]
+resource_local_to_scene = true
+size = Vector2(46.475, 59)
+
+[node name="Node2D" type="Node2D" unique_id=357956620 node_paths=PackedStringArray("CutsceneAnimator")]
 script = ExtResource("1_x0tse")
+CutsceneAnimator = NodePath("Cutscenes")
 
 [node name="MainTreeInside2" type="Sprite2D" parent="." unique_id=604968528]
 z_index = -1
@@ -35,12 +201,91 @@ visible = false
 [node name="TileMapLayer" parent="DataTileMap" index="0" unique_id=1095332286]
 tile_map_data = PackedByteArray("AAD2//7/AQAAAAAAAAD2////AQAAAAAAAAD2/wAAAQAAAAAAAAD2/wEAAQAAAAAAAAD2/wIAAQAAAAAAAAD2/wMAAQAAAAAAAAD2/wQAAQAAAAAAAAD2/wUAAQAAAAAAAAD2/wYAAQAAAAAAAAD2/wcAAQAAAAAAAAD3//7/AQAAAAAAAAD3////AQAAAAAAAAD3/wAAAQAAAAAAAAD3/wEAAQAAAAAAAAD3/wIAAQAAAAAAAAD3/wMAAQAAAAAAAAD3/wQAAQAAAAAAAAD3/wUAAQAAAAAAAAD3/wYAAQAAAAAAAAD3/wcAAQAAAAAAAAD4//7/AQAAAAAAAAD4////AQAAAAAAAAD4/wAAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wQAAQAAAAAAAAD4/wUAAQAAAAAAAAD4/wYAAQAAAAAAAAD4/wcAAQAAAAAAAAD5//7/AQAAAAAAAAD5////AQAAAAAAAAD5/wAAAQAAAAAAAAD5/wEAAQAAAAAAAAD5/wIAAQAAAAAAAAD5/wMAAQAAAAAAAAD5/wQAAQAAAAAAAAD5/wUAAQAAAAAAAAD5/wYAAQAAAAAAAAD5/wcAAQAAAAAAAAD6//7/AQAAAAAAAAD6////AQAAAAAAAAD6/wAAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wIAAQAAAAAAAAD6/wMAAQAAAAAAAAD6/wQAAQAAAAAAAAD6/wUAAQAAAAAAAAD6/wYAAQAAAAAAAAD6/wcAAQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wEAAQAAAAAAAAD7/wIAAQAAAAAAAAD7/wMAAQAAAAAAAAD7/wQAAQAAAAAAAAD7/wUAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD8//7/AQAAAAAAAAD8////AQAAAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wMAAQAAAAAAAAD8/wQAAQAAAAAAAAD8/wUAAQAAAAAAAAD8/wYAAQAAAAAAAAD8/wcAAQAAAAAAAAD9//7/AQAAAAAAAAD9////AQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD9/wQAAQAAAAAAAAD9/wUAAQAAAAAAAAD9/wYAAQAAAAAAAAD9/wcAAQAAAAAAAAD+//7/AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wcAAQAAAAAAAAD///7/AQAAAAAAAAD/////AQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAD//wQAAQAAAAAAAAD//wUAAQAAAAAAAAD//wYAAQAAAAAAAAD//wcAAQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAADAAcAAQAAAAAAAAAEAP7/AQAAAAAAAAAEAP//AQAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAP7/AQAAAAAAAAAFAP//AQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAFAAYAAQAAAAAAAAAFAAcAAQAAAAAAAAAGAP7/AQAAAAAAAAAGAP//AQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAGAAcAAQAAAAAAAAAHAP7/AQAAAAAAAAAHAP//AQAAAAAAAAAHAAAAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAAAAAAHAAcAAQAAAAAAAAAIAP7/AQAAAAAAAAAIAP//AQAAAAAAAAAIAAAAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAIAAYAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAP7/AQAAAAAAAAAJAP//AQAAAAAAAAAJAAAAAQAAAAAAAAAJAAEAAQAAAAAAAAAJAAIAAQAAAAAAAAAJAAMAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAcAAQAAAAAAAAD2//j/AQAAAAAAAAD2//n/AQAAAAAAAAD2//r/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD2//3/AQAAAAAAAAD3//j/AQAAAAAAAAD3//n/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAD3//z/AQAAAAAAAAD3//3/AQAAAAAAAAD4//j/AQAAAAAAAAD4//n/AQAAAAAAAAD4//r/AQAAAAAAAAD4//v/AQAAAAAAAAD4//z/AQAAAAAAAAD4//3/AQAAAAAAAAD5//j/AQAAAAAAAAD5//n/AQAAAAAAAAD5//r/AQAAAAAAAAD5//v/AQAAAAAAAAD5//z/AQAAAAAAAAD5//3/AQAAAAAAAAD6//j/AQAAAAAAAAD6//n/AQAAAAAAAAD6//r/AQAAAAAAAAD6//v/AQAAAAAAAAD6//z/AQAAAAAAAAD6//3/AQAAAAAAAAD7//j/AQAAAAAAAAD7//n/AQAAAAAAAAD7//r/AQAAAAAAAAD7//v/AQAAAAAAAAD7//z/AQAAAAAAAAD7//3/AQAAAAAAAAD8//j/AQAAAAAAAAD8//n/AQAAAAAAAAD8//r/AQAAAAAAAAD8//v/AQAAAAAAAAD8//z/AQAAAAAAAAD8//3/AQAAAAAAAAD9//j/AQAAAAAAAAD9//n/AQAAAAAAAAD9//r/AQAAAAAAAAD9//v/AQAAAAAAAAD9//z/AQAAAAAAAAD9//3/AQAAAAAAAAD+//j/AQAAAAAAAAD+//n/AQAAAAAAAAD+//r/AQAAAAAAAAD+//v/AQAAAAAAAAD+//z/AQAAAAAAAAD+//3/AQAAAAAAAAD///j/AQAAAAAAAAD///n/AQAAAAAAAAD///r/AQAAAAAAAAD///v/AQAAAAAAAAD///z/AQAAAAAAAAD///3/AQAAAAAAAAAAAPj/AQAAAAAAAAAAAPn/AQAAAAAAAAAAAPr/AQAAAAAAAAAAAPv/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAP3/AQAAAAAAAAABAPj/AQAAAAAAAAABAPn/AQAAAAAAAAABAPr/AQAAAAAAAAABAPv/AQAAAAAAAAABAPz/AQAAAAAAAAABAP3/AQAAAAAAAAACAPj/AQAAAAAAAAACAPn/AQAAAAAAAAACAPr/AQAAAAAAAAACAPv/AQAAAAAAAAACAPz/AQAAAAAAAAACAP3/AQAAAAAAAAADAPj/AQAAAAAAAAADAPn/AQAAAAAAAAADAPr/AQAAAAAAAAADAPv/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAAEAPj/AQAAAAAAAAAEAPn/AQAAAAAAAAAEAPr/AQAAAAAAAAAEAPv/AQAAAAAAAAAEAPz/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAPj/AQAAAAAAAAAFAPn/AQAAAAAAAAAFAPr/AQAAAAAAAAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAGAPj/AQAAAAAAAAAGAPn/AQAAAAAAAAAGAPr/AQAAAAAAAAAGAPv/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAP3/AQAAAAAAAAAHAPj/AQAAAAAAAAAHAPn/AQAAAAAAAAAHAPr/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPz/AQAAAAAAAAAHAP3/AQAAAAAAAAAIAPj/AQAAAAAAAAAIAPn/AQAAAAAAAAAIAPr/AQAAAAAAAAAIAPv/AQAAAAAAAAAIAPz/AQAAAAAAAAAIAP3/AQAAAAAAAAAJAPj/AQAAAAAAAAAJAPn/AQAAAAAAAAAJAPr/AQAAAAAAAAAJAPv/AQAAAAAAAAAJAPz/AQAAAAAAAAAJAP3/AQAAAAAAAAA=")
 
+[node name="Door" parent="." unique_id=1602749411 instance=ExtResource("5_nuw2f")]
+position = Vector2(0, 216)
+Scene = 32
+Area = 1
+LoadPosition = Vector2(0, -216)
+
 [node name="Borders" parent="." unique_id=360404890 instance=ExtResource("5_ka664")]
 visible = false
 
 [node name="CollisionPolygon2D" parent="Borders" index="0"]
 polygon = PackedVector2Array(320, 240, -320, 240, -320, -240, 320, -240, 320, 176, 223, 176, 215, 166, 218, 153, 215, 148, 220, 134, 220, 120, 216, 110, 219, 95, 213, 77, 217, 60, 218, 41, 224, 25, 214, 9, 215, -5, 213, -17, 202, -21, 197, -34, 199, -50, 187, -58, 180, -72, 180, -85, 174, -90, 169, -115, 178, -127, 190, -129, 196, -139, 205, -145, 217, -155, 221, -175, 202, -168, 179, -174, 167, -171, 152, -174, 144, -168, 132, -168, 117, -165, 102, -169, 93, -165, 82, -166, 82, -149, 102, -153, 110, -148, 118, -147, 126, -141, 129, -123, 122, -116, 119, -100, 111, -93, 101, -98, 88, -98, 76, -104, 62, -103, 60, -111, 73, -117, 86, -121, 87, -127, 72, -126, 66, -129, 45, -125, 34, -127, 25, -133, 22, -142, 16, -143, 17, -155, 26, -172, 24, -179, 10, -184, 4, -192, -2, -192, -10, -177, -22, -172, -22, -164, -11, -147, -16, -143, -23, -146, -32, -146, -34, -139, -25, -131, -22, -121, -29, -120, -35, -123, -40, -130, -54, -126, -60, -118, -83, -113, -85, -118, -77, -127, -62, -132, -81, -132, -92, -137, -95, -140, -109, -136, -116, -140, -107, -150, -98, -153, -89, -151, -95, -160, -102, -160, -106, -164, -123, -159, -138.84831, -164.71861, -164, -164, -177, -175, -199, -168, -222, -175, -219, -155, -206, -146, -197, -141, -190, -129, -177, -125, -169, -113, -171, -94, -180, -85, -185, -60, -201, -49, -197, -36, -198, -26, -213, -18, -215, -4, -212, 3, -223, 26, -218, 42, -218, 62, -213, 78, -221, 94, -217, 102, -220, 124, -216, 141, -218.06685, 153.57321, -216, 165, -223, 176, -205, 180, -185, 172, -168, 180, -150, 171, -131, 178, -113, 174, -108, 179, -92.74658, 168.76369, -79, 168, -64, 175, -62, 189, -64, 224, 67, 224, 62, 190, 65, 175, 75.01541, 168.52626, 96, 168, 107, 179, 119, 174, 131, 178, 154, 172, 169, 179, 189, 173, 203, 181, 212, 175, 223, 176, 320, 176)
 
+[node name="Area2D" parent="." unique_id=2105571681 node_paths=PackedStringArray("Effects") instance=ExtResource("7_twlrh")]
+position = Vector2(8, -128)
+CheckDict = Dictionary[String, Variant]({
+"BearFight": false
+})
+ChangeDict = Dictionary[String, Variant]({})
+Timelines = Array[Object]([SubResource("Resource_mh8av")])
+CheckValues = Array[Object]([])
+TweenTimes = Array[Object]([])
+Variables = Array[Object]([])
+Effects = Array[Object]([])
+EffectResources = Array[Object]([SubResource("Resource_rpshr"), SubResource("Resource_1wqke")])
+
+[node name="CollisionPolygon2D" parent="Area2D" index="0"]
+polygon = PackedVector2Array(176, 72, 176, 48, -192, 48, -192, 72)
+
+[node name="NPC" parent="." unique_id=1944814371 instance=ExtResource("11_1i5pi")]
+position = Vector2(-112, 276)
+
+[node name="CollisionShape2D" parent="NPC" index="0" unique_id=2048845046]
+TimelineGroup = Array[Object]([])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("12_wbhp1")]([SubResource("Resource_t75hq")])
+
+[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0" unique_id=540339726]
+frame = 10
+
+[node name="CheckFlags" parent="NPC" index="1" unique_id=1003066104]
+CheckFlags = [SubResource("Resource_wh3if")]
+CheckEffects = Array[ExtResource("13_t75hq")]([SubResource("Resource_4s2dp")])
+
+[node name="Door" parent="NPC" unique_id=1358696535 instance=ExtResource("5_nuw2f")]
+position = Vector2(112, -452)
+Scene = 37
+Area = 1
+LoadPosition = Vector2(-1760, -560)
+
+[node name="Character" parent="." unique_id=1834513577 instance=ExtResource("11_flbi2")]
+position = Vector2(0, 272)
+
+[node name="CollisionShape2D" parent="Character" index="0" unique_id=1831021069]
+shape = SubResource("RectangleShape2D_24y6d")
+
+[node name="Battle" parent="Character" index="1" unique_id=1423866277]
+EffectResources = Array[ExtResource("12_wbhp1")]([SubResource("Resource_utswu")])
+
+[node name="CollisionShape2D" parent="Character/OverworldController/Area2D" parent_id_path=PackedInt32Array(1834513577, 2071790070) index="0" unique_id=809018392]
+shape = SubResource("RectangleShape2D_5gej3")
+
+[node name="CollisionShape2D" parent="Character/OverworldController/Hurtbox" parent_id_path=PackedInt32Array(1834513577, 844753452) index="0" unique_id=301743739]
+shape = SubResource("RectangleShape2D_mtf7a")
+
+[node name="BattleStart" parent="Character/OverworldController" parent_id_path=PackedInt32Array(1834513577, 1701198914) index="3" unique_id=597410356]
+scene = SubResource("Resource_1g3u4")
+
+[node name="BattleCharacter" parent="Character" index="3" unique_id=1992698993]
+Character = SubResource("Resource_lsphv")
+
+[node name="CollisionShape2D" parent="Character/BattleCharacter/Hitbox" parent_id_path=PackedInt32Array(1834513577, 440007294) index="0" unique_id=557952078]
+shape = SubResource("RectangleShape2D_bhrtg")
+
+[node name="CollisionShape2D" parent="Character/BattleCharacter/Hurtbox" parent_id_path=PackedInt32Array(1834513577, 656277864) index="0" unique_id=365359841]
+shape = SubResource("RectangleShape2D_o4xyc")
+
+[node name="CollisionShape2D" parent="Character/BattleCharacter/Blockbox" parent_id_path=PackedInt32Array(1834513577, 172316861) index="0" unique_id=2023012338]
+shape = SubResource("RectangleShape2D_elwgn")
+
+[node name="Cutscenes" type="AnimationPlayer" parent="." unique_id=1764084084]
+root_node = NodePath("../Character")
+
 [editable path="Cams"]
 [editable path="DataTileMap"]
 [editable path="Borders"]
+[editable path="Area2D"]
+[editable path="NPC"]
+[editable path="Character"]

@@ -12,8 +12,8 @@ public partial class WaterEnd : Node
         DialogicCSharp Dialogic = DialogicCSharp.instance;
 
         EndDialogueTimeline = new Callable(this, MethodName.EndDialogue);
-        Dialogic.DialogicRoot.Connect("timeline_ended", EndDialogueTimeline);
-        Dialogic.StartDialogue(Timeline, true, false);
+        //Dialogic.DialogicRoot.Connect("timeline_ended", EndDialogueTimeline);
+        Dialogic.StartDialogue(Timeline, true, false,EndDialogueTimeline);
     }
 
     void EndDialogue()

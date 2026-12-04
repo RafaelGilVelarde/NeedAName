@@ -1,14 +1,16 @@
-[signal arg="Give"]
+[signal arg="GiveItem"]
 label 1
-if {Number.ItemAmount_0} > 0.0:
-	You got {Items.ItemName_0} x{Number.ItemAmount_0}!
-if {Number.ItemAmount_1} > 0.0:
-	You got {Items.ItemName_0} x{Number.ItemAmount_0}!\
-	You got {Items.ItemName_1} x{Number.ItemAmount_1}!
 if {Number.ItemAmount_2} > 0.0:
 	You got {Items.ItemName_0} x{Number.ItemAmount_0}!\
 	You got {Items.ItemName_1} x{Number.ItemAmount_1}!\
 	You got {Items.ItemName_2} x{Number.ItemAmount_2}!
+elif {Number.ItemAmount_1} > 0.0:
+	You got {Items.ItemName_0} x{Number.ItemAmount_0}!\
+	You got {Items.ItemName_1} x{Number.ItemAmount_1}!
+elif {Number.ItemAmount_0} > 0.0:
+	You got {Items.ItemName_0} x{Number.ItemAmount_0}!
+[signal arg="Loop"]
 if {Number.ItemCount} > 0.0:
-	[signal arg="Loop"]
-	jump 1
+	[signal arg="JumpSignal_1"]
+else:
+	return

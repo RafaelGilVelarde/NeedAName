@@ -8,10 +8,10 @@ public partial class BarrierCheckFlag : PuzzleCheck
     [Export] CollisionShape2D Shape;
     [Export] string DisableAnimation, Dialogue = "";
     [Export] Variant CheckFlag;
-    public override void CheckDict(string Key, bool Changed)
+    public override void CheckDict(Variant KeyVar, bool Changed)
     {
 
-
+        string Key = (string)KeyVar;
         if(KeyIndex == Key)
         {
             if(GameManager.Instance.Data.Flags.Dict[Key].Equals(CheckFlag))

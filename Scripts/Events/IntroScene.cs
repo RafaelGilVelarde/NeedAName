@@ -21,7 +21,7 @@ public partial class IntroScene : Node
         GameManager.Instance.PlayAudio(AudioIndex);
         StartGame = new Callable(this,MethodName.GoToFirstMap);
         Dialogue = DialogicCSharp.instance;
-        Dialogue.StartDialogue(IntroDialogue,false,false);
+        Dialogue.StartDialogue(IntroDialogue,false,false,new Callable());
         Dialogue.DialogicRoot.Connect("signal_event",StartGame);
     }
     void GoToFirstMap(string argument){

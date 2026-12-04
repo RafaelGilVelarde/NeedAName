@@ -6,23 +6,34 @@ using System;
 public partial class CheckQuests : Resource
 {
     [Export] string QuestKey;
-    [Export] int QuestIndex, QuestState;
-    [Export] bool CheckDate;
+    [Export] Quest quest;
+    [Export] int QuestIndex;
+    [Export] bool CheckDate, CheckIfComplete;
 
     public bool Check()
     {
         bool Aux = false;
         Quest CurrentQuest = ((Array<Quest>)GameManager.Instance.Data.Flags.Dict[QuestKey])[QuestIndex];
-        if (CurrentQuest.CurrentQuestState == QuestState)
+        if (CurrentQuest != null)
         {
-            if (CheckDate)
+            if (CheckIfComplete)
             {
-                if(CurrentQuest.Base.DayAvailability.Contains((int)GameManager.Instance.Data.Flags.Dict["Date"]));
+                Aux = CurrentQuest.Completed == quest.Completed;
             }
-            else
+            else if (quest.CompletedQuestStates.Contains(CurrentQuest.CurrentQuestState))
             {
-                Aux = true;
-            }
+                if (CheckDate)
+                {
+                    if (CurrentQuest.Base.DayAvailability.Contains((int)GameManager.Instance.Data.Flags.Dict["Date"]))
+                    {
+                        Aux = true;
+                    }
+                }
+                else
+                {
+                    Aux = true;
+                }
+            }            
         }
         return Aux;
     }

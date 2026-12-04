@@ -8,6 +8,7 @@ public partial class GameManager : Node
 {
 	[Export] public string SavePath;
 	[Export] public Array<DataManager> Saves;
+	[Export] public DateManager Dates;
 	[Export] public DataManager Data;
 	[Export] public MainSettings Settings;
 	[Export] public bool SavesExist, CurrentSaveExists, Loaded;
@@ -22,7 +23,7 @@ public partial class GameManager : Node
 	[Export] public Scene CurrentScene;
 	[Export] AnimationPlayer TransitionAnimator;
 	[Export] TextureRect TransitionOverlay;
-	[Export] Color TransitionColor;
+	[Export] public Color TransitionColor;
 	[Export] float TransitionTime = 0.4f, ExpSpeed, ExpDistance;
 	[Export] public AudioStreamPlayer MainAudio;
 	[Export] public Array<AudioStream> BGMs;
@@ -330,6 +331,7 @@ public partial class GameManager : Node
 	void AssignCharacterCamera(RemoteTransform2D Remote)
 	{
 		Remote.RemotePath = OverworldCam.GetPath();
+		OverworldCam.Remote = Remote;
 		OverworldCam.ResetSmoothing();
 	}
 	void AssignBattleCamera(Node Scene)

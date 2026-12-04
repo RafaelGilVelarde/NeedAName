@@ -1,0 +1,23 @@
+test test test
+testing testing
+if GameManager.Data.Flags.Dict["Sidequests"][1] == null:
+	Want quest
+	- yes
+		[signal arg="GiveQuest"]
+	- no
+		aww
+hi
+[signal arg="Check_0"]
+[signal arg="Check_1"]
+- One | [if {DialogicNode.DynamicVariables["ItemCheck_0"]} == true] [else="hide"]
+	One
+	[signal arg="GiveItem_0"]
+	jump ItemPick/1
+	[signal arg="ChangeQuest_0"]
+	[end_timeline]
+- Two | [if {DialogicNode.DynamicVariables["ItemCheck_1"]} == true] [else="hide"]
+	Two
+	[signal arg="GiveItem_1"]
+	jump ItemPick/1
+	[signal arg="ChangeQuest_1"]
+	[end_timeline]

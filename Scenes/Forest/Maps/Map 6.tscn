@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://br7bfifdm7bn7"]
 
 [ext_resource type="Script" uid="uid://b0x4ctv0utr4l" path="res://Scripts/Overworld/Scene/Scene.cs" id="1_8o38d"]
+[ext_resource type="Script" uid="uid://elvqtvvfkf86" path="res://Scripts/Events/CutscenePlayer.cs" id="2_32n2f"]
 [ext_resource type="Script" uid="uid://cw2en3slmkxs7" path="res://Scripts/Overworld/DataTileMap.cs" id="2_cetg0"]
 [ext_resource type="TileSet" uid="uid://by3v27ctnj6tn" path="res://Resources/Tilesets/Maps/Forest/ForestMap.tres" id="2_ombvu"]
 [ext_resource type="TileSet" uid="uid://m623no56shc0" path="res://Resources/Tilesets/Maps/TileData.tres" id="2_r67xv"]
@@ -10,10 +11,53 @@
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="7_ypv6c"]
 [ext_resource type="Texture2D" uid="uid://cjnk440eewue6" path="res://Sprites/Overworld/Objects/Forest/Tree2.png" id="8_ypv6c"]
 [ext_resource type="Texture2D" uid="uid://bjpdr2l3bc300" path="res://Sprites/Overworld/Objects/Forest/Tree2LeavesLayer 2.png" id="9_32n2f"]
+[ext_resource type="PackedScene" uid="uid://b7g5dkmqek4r4" path="res://Prefabs/Characters/Overworld/NPCs/NPC Base.tscn" id="12_sdveh"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="13_d1iua"]
+[ext_resource type="Script" uid="uid://dp23t5ur43yub" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ChangeQuestInteractEffectResource.cs" id="14_6skrb"]
+[ext_resource type="Script" uid="uid://jjq7h427nfef" path="res://Scripts/GameData/CheckQuests.cs" id="15_tfsqd"]
+[ext_resource type="Script" uid="uid://bfdd2cgvdp2u5" path="res://Scripts/Overworld/Interactions/InteractionResources/Quests/Quest.cs" id="16_24xeo"]
+[ext_resource type="Script" uid="uid://c8211jt3rhuhk" path="res://Scripts/Overworld/Setup/CheckFlagEffects/CheckFlagEffects.cs" id="17_cdoao"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypv6c"]
+[sub_resource type="Animation" id="Animation_32n2f"]
+resource_name = "Cutscene_0"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Party 0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(136, -108), Vector2(136, -32), Vector2(-360, -32)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Party 0/OverworldController:Axis")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 1), Vector2(-1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sdveh"]
+_data = {
+&"Cutscene_0": SubResource("Animation_32n2f")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfsqd"]
 resource_local_to_scene = true
 size = Vector2(16, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24xeo"]
+resource_local_to_scene = true
+size = Vector2(32, 4)
 
 [sub_resource type="Animation" id="Animation_sdveh"]
 length = 0.5
@@ -84,8 +128,36 @@ _data = {
 &"default": SubResource("Animation_sdveh")
 }
 
-[node name="Node2D" type="Node2D" unique_id=985481873]
+[sub_resource type="Resource" id="Resource_24xeo"]
+script = ExtResource("14_6skrb")
+QuestKey = Array[String](["Mainquests"])
+QuestInt = Array[int]([0])
+QuestState = Array[int]([1])
+SetComplete = Array[bool]([false])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_3hrbi"]
+script = ExtResource("16_24xeo")
+CompletedQuestStates = Array[int]([0, 1, 2, 3, 4])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_tg1ib"]
+script = ExtResource("15_tfsqd")
+QuestKey = "Mainquests"
+quest = SubResource("Resource_3hrbi")
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[node name="Node2D" type="Node2D" unique_id=985481873 node_paths=PackedStringArray("CutsceneAnimator")]
 script = ExtResource("1_8o38d")
+CutsceneAnimator = NodePath("Cutscenes")
+
+[node name="Cutscenes" type="AnimationPlayer" parent="." unique_id=1502235114]
+root_node = NodePath("../Door")
+libraries/ = SubResource("AnimationLibrary_sdveh")
+script = ExtResource("2_32n2f")
+InitialPositions = Array[Array]([[Vector2(136, -108), Vector2(136, -108)]])
+CutsceneNames = Array[String](["Cutscene_0"])
 
 [node name="DataTileMap" type="Node2D" parent="." unique_id=885030371 node_paths=PackedStringArray("Map")]
 visible = false
@@ -134,9 +206,11 @@ polygon = PackedVector2Array(444, 388, -460, 392, -460, 68, -524, 68, -524, -100
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("7_ypv6c")]
 position = Vector2(-384, -48)
+Area = 1
+LoadPosition = Vector2(1432, -108)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_ypv6c")
+shape = SubResource("RectangleShape2D_tfsqd")
 
 [node name="Tree" parent="." unique_id=1579021998 instance=ExtResource("7_qdcy2")]
 position = Vector2(136, -144)
@@ -161,11 +235,33 @@ metadata/_aseprite_wizard_config_ = {
 "source": "res://Aseprites/Objects/Forest/Tree2.aseprite"
 }
 
-[node name="AnimationPlayer" parent="Tree" index="2" unique_id=1639865197]
+[node name="Door" parent="Tree" index="2" unique_id=1602749411]
+Scene = 35
+Area = 1
+
+[node name="CollisionShape2D" parent="Tree/Door" index="0" unique_id=1179102348]
+shape = SubResource("RectangleShape2D_24xeo")
+
+[node name="AnimationPlayer" parent="Tree" index="3" unique_id=1639865197]
 libraries/ = SubResource("AnimationLibrary_0fxwa")
 autoplay = &"default"
+
+[node name="NPC" parent="." unique_id=1944814371 instance=ExtResource("12_sdveh")]
+position = Vector2(236, -56)
+
+[node name="CollisionShape2D" parent="NPC" index="0" unique_id=2048845046]
+EffectResources = Array[ExtResource("13_d1iua")]([SubResource("Resource_24xeo")])
+
+[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0" unique_id=540339726]
+frame = 10
+
+[node name="CheckFlags" parent="NPC" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("15_tfsqd")]([SubResource("Resource_tg1ib")])
+CheckEffects = Array[ExtResource("17_cdoao")]([null])
 
 [editable path="Cams"]
 [editable path="Borders"]
 [editable path="Door"]
 [editable path="Tree"]
+[editable path="Tree/Door"]
+[editable path="NPC"]

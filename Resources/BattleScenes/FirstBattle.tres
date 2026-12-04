@@ -1,17 +1,19 @@
-[gd_resource type="Resource" script_class="FirstBattle" load_steps=2 format=3 uid="uid://cxqb868icnqmh"]
+[gd_resource type="Resource" script_class="FirstBattle" format=3 uid="uid://cxqb868icnqmh"]
 
-[ext_resource type="Script" path="res://Scripts/Battle/Battle Scenes/FirstBattle.cs" id="1_lmxdx"]
+[ext_resource type="Script" uid="uid://c5v6u3c8sgwgr" path="res://Scripts/Battle/Battle Scenes/FirstBattle.cs" id="1_lmxdx"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="1_r1175"]
+[ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="2_r1175"]
+
+[sub_resource type="Resource" id="Resource_r1175"]
+resource_local_to_scene = true
+script = ExtResource("2_r1175")
+KeyGameID = "None"
+metadata/_custom_type_script = "uid://cxvl201jx7h07"
 
 [resource]
 script = ExtResource("1_lmxdx")
-Timeline = "FirstBattle"
-WinTimeline = "Win"
-PostBattleTimeline = ""
-EscapeChance = 100.0
-Horizontal = false
-Cutscene = false
-PartyFloorY = null
-EnemyFloorY = null
+PartyFloorY = Array[float]([])
+EnemyFloorY = Array[float]([])
 BattleMusic = 1
-WinMusic = -1
 LoseMusic = 2
+Itemdrops = SubResource("Resource_r1175")

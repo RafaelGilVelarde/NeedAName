@@ -54,7 +54,10 @@ tile_map_data = PackedByteArray("AAAAAAMAAAAAABIAAAD//wMAAAABABIAAAD//wIAAAAAABE
 tile_set = ExtResource("5_evu2p")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("6_fynmh")]
-position = Vector2(0, 312)
+position = Vector2(0, 316)
+Scene = 23
+Area = 1
+LoadPosition = Vector2(1408, 228)
 
 [editable path="Cams"]
 [editable path="CollisionMap"]

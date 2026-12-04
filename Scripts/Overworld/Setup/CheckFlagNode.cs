@@ -2,11 +2,12 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 
 public partial class CheckFlagNode : Node
 {
     [Export] Array<CheckFlags> CheckFlags;
-    [Export] public Node MainNode;
+    [Export] public Node2D MainNode;
 
     [Export] Array<CheckQuests> checkQuests = new Array<CheckQuests>();
     [Export] Array<CheckFlagEffects> CheckEffects = new Array<CheckFlagEffects>();
@@ -35,6 +36,7 @@ public partial class CheckFlagNode : Node
 
         if(aux == CheckFlags.Count+checkQuests.Count)
         {
+            Debug.WriteLine("Activating");
             for(int i = 0; i < CheckEffects.Count; i++)
             {
                 CheckEffects[i].Effect(this);

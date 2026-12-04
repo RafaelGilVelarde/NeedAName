@@ -51,6 +51,9 @@ tile_set = ExtResource("4_w5cmd")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("6_g5keu")]
 position = Vector2(32, -224)
+Scene = 29
+Area = 1
+LoadPosition = Vector2(-4, 184)
 
 [editable path="Cams"]
 [editable path="CollisionMap"]

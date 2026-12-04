@@ -8,15 +8,15 @@
 [ext_resource type="TileSet" uid="uid://brtcbmfmqd2ma" path="res://Resources/Tilesets/Maps/Forest/ForestTrees.tres" id="6_d6ksk"]
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="7_oevcl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqfs1"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oevcl"]
 resource_local_to_scene = true
 size = Vector2(132, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dd50y"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqfs1"]
 resource_local_to_scene = true
 size = Vector2(16, 148)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_78qxl"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dd50y"]
 resource_local_to_scene = true
 size = Vector2(16, 148)
 
@@ -77,23 +77,32 @@ tile_set = ExtResource("6_d6ksk")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("7_oevcl")]
 position = Vector2(0, 224)
+Scene = 6
+Area = 1
+LoadPosition = Vector2(-352, -488)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_pqfs1")
+shape = SubResource("RectangleShape2D_oevcl")
 
 [node name="Door2" parent="." unique_id=1309011986 instance=ExtResource("7_oevcl")]
 position = Vector2(540, -48)
+Scene = 9
+Area = 1
+LoadPosition = Vector2(-856, 140)
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
 position = Vector2(4, -8)
-shape = SubResource("RectangleShape2D_dd50y")
+shape = SubResource("RectangleShape2D_pqfs1")
 
 [node name="Door3" parent="." unique_id=1496047568 instance=ExtResource("7_oevcl")]
 position = Vector2(-548, -48)
+Scene = 9
+Area = 1
+LoadPosition = Vector2(664, -144)
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
 position = Vector2(4, -8)
-shape = SubResource("RectangleShape2D_78qxl")
+shape = SubResource("RectangleShape2D_dd50y")
 
 [editable path="CollisionMap"]
 [editable path="Cams"]

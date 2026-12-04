@@ -12,10 +12,27 @@
 [ext_resource type="Texture2D" uid="uid://chf6kys01kbqi" path="res://Sprites/Overworld/Objects/Forest/Thing.png" id="7_5qlkn"]
 [ext_resource type="PackedScene" uid="uid://dq6edj6l6xo0c" path="res://Prefabs/Overworld/borders.tscn" id="10_etsyc"]
 [ext_resource type="PackedScene" uid="uid://bbvmtunwlfmvt" path="res://Prefabs/Characters/Overworld/Objects/EnterableHouse.tscn" id="11_cqvoy"]
-[ext_resource type="Texture2D" uid="uid://bce5fam4cder5" path="res://Sprites/Overworld/Objects/Forest/Tree.png" id="11_nfolo"]
 [ext_resource type="PackedScene" uid="uid://basqm5altirjf" path="res://Prefabs/Overworld/door.tscn" id="12_rcip0"]
+[ext_resource type="Texture2D" uid="uid://dl0mrxvodeiyl" path="res://Sprites/Overworld/Objects/Forest/Tree1.png" id="13_3t7wi"]
+[ext_resource type="Texture2D" uid="uid://knwx0hqnyqqj" path="res://Sprites/Overworld/Objects/Forest/Tree1LeavesLayer 2.png" id="14_ty5x8"]
 [ext_resource type="PackedScene" uid="uid://cikseu1huuod6" path="res://Prefabs/Overworld/Objects/Forest/bridge.tscn" id="15_dhfvn"]
 [ext_resource type="PackedScene" uid="uid://diqlf0l7iyh8u" path="res://Prefabs/Overworld/CollisionTileMap.tscn" id="17_hrrsx"]
+[ext_resource type="Script" uid="uid://jjq7h427nfef" path="res://Scripts/GameData/CheckQuests.cs" id="18_0tprg"]
+[ext_resource type="PackedScene" uid="uid://b7g5dkmqek4r4" path="res://Prefabs/Characters/Overworld/NPCs/NPC Base.tscn" id="18_563wv"]
+[ext_resource type="PackedScene" uid="uid://ri17sbak4ubw" path="res://Prefabs/Overworld/Items/ItemPickup.tscn" id="18_khisp"]
+[ext_resource type="Script" uid="uid://c8211jt3rhuhk" path="res://Scripts/Overworld/Setup/CheckFlagEffects/CheckFlagEffects.cs" id="19_bxbah"]
+[ext_resource type="Resource" uid="uid://5ql8hfdj1knt" path="res://Resources/Items/Key/Soul Memory.tres" id="19_khisp"]
+[ext_resource type="Script" uid="uid://v1cgtdjjxke3" path="res://Scripts/Items/Items.cs" id="20_eh766"]
+[ext_resource type="Script" uid="uid://dp23t5ur43yub" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ChangeQuestInteractEffectResource.cs" id="20_qfdle"]
+[ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="20_souxd"]
+[ext_resource type="Resource" uid="uid://du1fel58q8in6" path="res://Resources/Items/Equipment/Rest Memory.tres" id="21_souxd"]
+[ext_resource type="Script" uid="uid://bfdd2cgvdp2u5" path="res://Scripts/Overworld/Interactions/InteractionResources/Quests/Quest.cs" id="22_xuryy"]
+[ext_resource type="Script" uid="uid://cnb8dnl86kpka" path="res://Scripts/Overworld/Interactions/Timelines.cs" id="23_6rluf"]
+[ext_resource type="Script" uid="uid://doywdupf227lj" path="res://Scripts/Overworld/Setup/CheckFlagEffects/MoveFlagEffect.cs" id="24_duiwh"]
+[ext_resource type="Script" uid="uid://dodbxq2rl22x" path="res://Scripts/Items/Equipment.cs" id="24_souxd"]
+[ext_resource type="Resource" uid="uid://b0u10v1376rb0" path="res://Resources/Items/Equipment/Loud Memory.tres" id="25_563wv"]
+[ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="26_6rluf"]
+[ext_resource type="Script" uid="uid://elvqtvvfkf86" path="res://Scripts/Events/CutscenePlayer.cs" id="33_xuryy"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_vwltr"]
 frequency = 0.016
@@ -256,28 +273,335 @@ _data = {
 &"all": SubResource("Animation_lo4rn")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hflut"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuryy"]
+resource_local_to_scene = true
+size = Vector2(32, 4)
+
+[sub_resource type="Animation" id="Animation_fowmh"]
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("14_ty5x8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D/Sprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D/Sprite2D:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_enmec"]
+_data = {
+&"default": SubResource("Animation_fowmh")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_duiwh"]
 resource_local_to_scene = true
 size = Vector2(106.5, 160)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrrsx"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgsl2"]
 resource_local_to_scene = true
 size = Vector2(16, 160)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3t7wi"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ggkm"]
 resource_local_to_scene = true
 size = Vector2(320, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ty5x8"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c12vr"]
 resource_local_to_scene = true
 size = Vector2(320, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubw4h"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkot8"]
 resource_local_to_scene = true
 size = Vector2(320, 16)
 
-[node name="Node2D" type="Node2D" unique_id=571603544]
+[sub_resource type="Resource" id="Resource_i815m"]
+script = ExtResource("23_6rluf")
+DialogueTimelines = Array[String](["ForestNPC1"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_t5igd"]
+script = ExtResource("20_qfdle")
+QuestKey = Array[String](["Sidequests"])
+QuestInt = Array[int]([2])
+QuestState = Array[int]([1])
+SetComplete = Array[bool]([])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_rbvt7"]
+script = ExtResource("22_xuryy")
+CompletedQuestStates = Array[int]([])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_pue1k"]
+script = ExtResource("18_0tprg")
+QuestKey = "Sidequests"
+quest = SubResource("Resource_rbvt7")
+QuestIndex = 2
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[sub_resource type="Resource" id="Resource_lmi2d"]
+script = ExtResource("24_duiwh")
+metadata/_custom_type_script = "uid://doywdupf227lj"
+
+[sub_resource type="Resource" id="Resource_g0mog"]
+script = ExtResource("23_6rluf")
+DialogueTimelines = Array[String](["ForestNPC2"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_qlnmk"]
+script = ExtResource("20_qfdle")
+QuestKey = Array[String](["Sidequests"])
+QuestInt = Array[int]([2])
+QuestState = Array[int]([1])
+SetComplete = Array[bool]([])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_hx38o"]
+script = ExtResource("22_xuryy")
+CompletedQuestStates = Array[int]([])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_gc2ca"]
+script = ExtResource("18_0tprg")
+QuestKey = "Sidequests"
+quest = SubResource("Resource_hx38o")
+QuestIndex = 2
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[sub_resource type="Resource" id="Resource_o0166"]
+script = ExtResource("24_duiwh")
+metadata/_custom_type_script = "uid://doywdupf227lj"
+
+[sub_resource type="Resource" id="Resource_6rluf"]
+script = ExtResource("23_6rluf")
+DialogueTimelines = Array[String](["ItemPick"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_xgsl2"]
+script = ExtResource("20_eh766")
+Base = ExtResource("19_khisp")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_1ggkm"]
+script = ExtResource("24_souxd")
+Base = ExtResource("21_souxd")
+Amount = 1
+metadata/_custom_type_script = "uid://dodbxq2rl22x"
+
+[sub_resource type="Resource" id="Resource_c12vr"]
+script = ExtResource("24_souxd")
+Base = ExtResource("25_563wv")
+Amount = 1
+metadata/_custom_type_script = "uid://dodbxq2rl22x"
+
+[sub_resource type="Resource" id="Resource_nkot8"]
+script = ExtResource("26_6rluf")
+KeyGameID = "WaterItem1"
+Delete = true
+ItemsToGive = Array[Array]([[SubResource("Resource_xgsl2"), SubResource("Resource_1ggkm"), SubResource("Resource_c12vr")]])
+metadata/_custom_type_script = "uid://cxvl201jx7h07"
+
+[sub_resource type="Animation" id="Animation_pue1k"]
+resource_name = "Cutscene_0"
+length = 13.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Party 0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 3.5, 6, 6.5, 9, 10, 13),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1432, -108), Vector2(924, -108), Vector2(920, -160), Vector2(468, -160), Vector2(468, -180), Vector2(-220, -180), Vector2(-220, -112), Vector2(-712, -112)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Party 0/OverworldController:Axis")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 3.5, 6, 6.5, 9, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-1, 0), Vector2(0, -1), Vector2(-1, 0), Vector2(0, -1), Vector2(-1, 0), Vector2(0, 1), Vector2(-1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i815m"]
+resource_name = "Sidequest3"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPC3:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(272, -360), Vector2(272, -124), Vector2(-688, -124)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t5igd"]
+_data = {
+&"Cutscene_0": SubResource("Animation_pue1k"),
+&"Sidequest3": SubResource("Animation_i815m")
+}
+
+[sub_resource type="Resource" id="Resource_jt2t6"]
+script = ExtResource("23_6rluf")
+DialogueTimelines = Array[String](["ForestNPC3"])
+TimelineDict = Dictionary[String, Variant]({})
+metadata/_custom_type_script = "uid://cnb8dnl86kpka"
+
+[sub_resource type="Resource" id="Resource_b82om"]
+script = ExtResource("20_qfdle")
+QuestKey = Array[String](["Sidequests"])
+QuestInt = Array[int]([2])
+QuestState = Array[int]([2])
+SetComplete = Array[bool]([])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_25xi6"]
+script = ExtResource("22_xuryy")
+CompletedQuestStates = null
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_11f73"]
+script = ExtResource("18_0tprg")
+quest = SubResource("Resource_25xi6")
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[sub_resource type="Resource" id="Resource_qts8n"]
+script = ExtResource("24_duiwh")
+metadata/_custom_type_script = "uid://doywdupf227lj"
+
+[sub_resource type="Resource" id="Resource_g70vh"]
+script = ExtResource("20_qfdle")
+QuestKey = Array[String](["Mainquests"])
+QuestInt = Array[int]([0])
+QuestState = Array[int]([4])
+SetComplete = Array[bool]([false])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_nry8c"]
+script = ExtResource("22_xuryy")
+CompletedQuestStates = Array[int]([0, 1, 2, 3, 4])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_o768e"]
+script = ExtResource("18_0tprg")
+QuestKey = "Mainquests"
+quest = SubResource("Resource_nry8c")
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[sub_resource type="Resource" id="Resource_xuryy"]
+script = ExtResource("20_qfdle")
+QuestKey = Array[String](["Mainquests"])
+QuestInt = Array[int]([0])
+QuestState = Array[int]([2])
+SetComplete = Array[bool]([false])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_duiwh"]
+script = ExtResource("22_xuryy")
+CompletedQuestStates = Array[int]([0, 1, 2, 3, 4])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_58ugw"]
+script = ExtResource("18_0tprg")
+QuestKey = "Mainquests"
+quest = SubResource("Resource_duiwh")
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[sub_resource type="Resource" id="Resource_1cdx0"]
+script = ExtResource("20_qfdle")
+QuestKey = Array[String](["Mainquests"])
+QuestInt = Array[int]([0])
+QuestState = Array[int]([3])
+SetComplete = Array[bool]([false])
+metadata/_custom_type_script = "uid://dp23t5ur43yub"
+
+[sub_resource type="Resource" id="Resource_ebjrs"]
+script = ExtResource("22_xuryy")
+CompletedQuestStates = Array[int]([0, 1, 2, 3, 4])
+metadata/_custom_type_script = "uid://bfdd2cgvdp2u5"
+
+[sub_resource type="Resource" id="Resource_1b1v7"]
+script = ExtResource("18_0tprg")
+QuestKey = "Mainquests"
+quest = SubResource("Resource_ebjrs")
+CheckIfComplete = true
+metadata/_custom_type_script = "uid://jjq7h427nfef"
+
+[node name="Node2D" type="Node2D" unique_id=571603544 node_paths=PackedStringArray("CutsceneAnimator")]
 script = ExtResource("1_lo4rn")
+CutsceneAnimator = NodePath("Cutscene")
+BGMIndex = null
 
 [node name="DataTileMap" type="Node2D" parent="." unique_id=2120044212 node_paths=PackedStringArray("Map")]
 visible = false
@@ -425,65 +749,131 @@ polygon = PackedVector2Array(448, 804, -324, 804, -324, 848, -652, 848, -652, 80
 [node name="Tree" parent="." unique_id=519892170 instance=ExtResource("11_cqvoy")]
 position = Vector2(1184, -292)
 
-[node name="Tree2" type="Sprite2D" parent="." unique_id=2000574741]
-position = Vector2(200, 5)
-texture = ExtResource("11_nfolo")
+[node name="Sprite2D" parent="Tree" index="0" unique_id=1976083370]
+texture = ExtResource("13_3t7wi")
 
-[node name="Tree3" type="Sprite2D" parent="." unique_id=1119742952]
-position = Vector2(-576, -320)
-texture = ExtResource("11_nfolo")
+[node name="Sprite2D" parent="Tree/Sprite2D" index="0" unique_id=454748581]
+texture_filter = 1
+texture = ExtResource("14_ty5x8")
+hframes = 3
+vframes = 2
+metadata/_aseprite_wizard_config_ = {
+"keep_anim_length": false,
+"layer": "Layer 2",
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "Tree1Leaves",
+"only_visible": false,
+"op_exp": true,
+"player": "Tree/AnimationPlayer",
+"source": "res://Aseprites/Objects/Forest/Tree1.aseprite"
+}
 
-[node name="Tree4" type="Sprite2D" parent="." unique_id=1322985797]
-position = Vector2(1228, 476)
-texture = ExtResource("11_nfolo")
+[node name="Door" parent="Tree" index="2" unique_id=1602749411]
+Scene = 36
+PlayerZIndex = null
+Area = 1
+LoadPosition = Vector2(0, 136)
+TransitionColor = null
 
-[node name="Tree5" type="Sprite2D" parent="." unique_id=1287606830]
-position = Vector2(956, 72)
-texture = ExtResource("11_nfolo")
+[node name="CollisionShape2D" parent="Tree/Door" index="0" unique_id=1179102348]
+shape = SubResource("RectangleShape2D_xuryy")
 
-[node name="Door" parent="." unique_id=1602749411 instance=ExtResource("12_rcip0")]
+[node name="AnimationPlayer" parent="Tree" index="3" unique_id=1639865197]
+libraries/ = SubResource("AnimationLibrary_enmec")
+autoplay = &"default"
+
+[node name="Tree" parent="Tree" unique_id=1579021998 instance=ExtResource("11_cqvoy")]
+position = Vector2(44, 768)
+
+[node name="Door" parent="." unique_id=1305358005 instance=ExtResource("12_rcip0")]
 position = Vector2(-776, -120)
 Scene = 1
+PlayerZIndex = null
 Area = 1
+LoadPosition = Vector2(560, -16)
+TransitionColor = null
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
 position = Vector2(-4, 8)
-shape = SubResource("RectangleShape2D_hflut")
+shape = SubResource("RectangleShape2D_duiwh")
 
 [node name="Door2" parent="." unique_id=1422931594 instance=ExtResource("12_rcip0")]
 position = Vector2(1472, -108)
-Scene = 1
+Scene = 5
+PlayerZIndex = null
 Area = 1
+LoadPosition = Vector2(-344, -48)
+TransitionColor = null
 
 [node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_hrrsx")
+shape = SubResource("RectangleShape2D_xgsl2")
 
 [node name="Door3" parent="." unique_id=1312601987 instance=ExtResource("12_rcip0")]
 position = Vector2(512, 736)
-Scene = 1
+Scene = 4
+PlayerZIndex = null
 Area = 1
+LoadPosition = Vector2(352, -472)
+TransitionColor = null
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_3t7wi")
+shape = SubResource("RectangleShape2D_1ggkm")
 
 [node name="Door4" parent="." unique_id=401608412 instance=ExtResource("12_rcip0")]
 position = Vector2(32, 736)
-Scene = 1
+Scene = 4
+PlayerZIndex = null
 Area = 1
+LoadPosition = Vector2(-352, -472)
+TransitionColor = null
 
 [node name="CollisionShape2D" parent="Door4" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_ty5x8")
+shape = SubResource("RectangleShape2D_c12vr")
 
 [node name="Door5" parent="." unique_id=1048083293 instance=ExtResource("12_rcip0")]
 position = Vector2(272, -416)
-Scene = 1
+Scene = 3
+PlayerZIndex = null
 Area = 1
+LoadPosition = Vector2(64, 120)
+TransitionColor = null
 
 [node name="CollisionShape2D" parent="Door5" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_ubw4h")
+shape = SubResource("RectangleShape2D_nkot8")
 
 [node name="Bridge" parent="." unique_id=538132684 instance=ExtResource("15_dhfvn")]
 position = Vector2(619, -156)
+
+[node name="NPC" parent="." unique_id=544921704 instance=ExtResource("18_563wv")]
+position = Vector2(-36, 512)
+
+[node name="CollisionShape2D" parent="NPC" index="0" unique_id=2048845046]
+TimelineGroup = Array[Object]([SubResource("Resource_i815m")])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_t5igd")])
+
+[node name="Sprite2D" parent="NPC/CollisionShape2D" index="0" unique_id=540339726]
+frame = 11
+
+[node name="CheckFlags" parent="NPC" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("18_0tprg")]([SubResource("Resource_pue1k")])
+CheckEffects = Array[ExtResource("19_bxbah")]([SubResource("Resource_lmi2d")])
+
+[node name="NPC2" parent="." unique_id=1620967323 instance=ExtResource("18_563wv")]
+position = Vector2(-144, 512)
+
+[node name="CollisionShape2D" parent="NPC2" index="0" unique_id=2048845046]
+TimelineGroup = Array[Object]([SubResource("Resource_g0mog")])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_qlnmk")])
+
+[node name="Sprite2D" parent="NPC2/CollisionShape2D" index="0" unique_id=540339726]
+frame = 11
+
+[node name="CheckFlags" parent="NPC2" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("18_0tprg")]([SubResource("Resource_gc2ca")])
+CheckEffects = Array[ExtResource("19_bxbah")]([SubResource("Resource_o0166")])
 
 [node name="Course" type="Node2D" parent="." unique_id=561313540]
 
@@ -493,11 +883,96 @@ position = Vector2(619, -156)
 tile_map_data = PackedByteArray("AAAEAPT/AAAJAAAAAAAEAPX/AAAJAAAAAAAEAPb/AAAJAAAAAAAEAPf/AAAJAAAAAAAEAPj/AAAJAAAAAAAEAPn/AAAJAAAAAAAQAPn/AAAJAAAAAAAPAPn/AAAJAAAAAAAOAPn/AAAJAAAAAAANAPn/AAAJAAAAAAAMAPn/AAAJAAAAAAALAPn/AAAJAAAAAAALAPr/AAAJAAAAAAALAPv/AAAJAAAAAAALAPz/AAAJAAAAAAALAP3/AAAJAAAAAAAOAPz/AAAJAAAAAAAPAPz/AAAJAAAAAAAQAPz/AAAJAAAAAAAOAP3/AAAJAAAAAAAOAP7/AAAJAAAAAAAOAP//AAAJAAAAAAAOAAAAAAAJAAAAAAAOAAEAAAAJAAAAAAABAP//AAAJAAAAAAABAPv/AAAJAAAAAAACAPv/AAAJAAAAAAADAPv/AAAJAAAAAAAEAPv/AAAJAAAAAAAEAPr/AAAJAAAAAAAKAPT/AAAJAAAAAAAKAPX/AAAJAAAAAAAKAPb/AAAJAAAAAAAKAPf/AAAJAAAAAAAKAPj/AAAJAAAAAAAJAPj/AAAJAAAAAAAIAPj/AAAJAAAAAAAHAPj/AAAJAAAAAAAHAPn/AAAJAAAAAAAHAPr/AAAJAAAAAAAHAPv/AAAJAAAAAAAHAPz/AAAJAAAAAAAHAP3/AAAJAAAAAAADAAQAAAAJAAAAAAAEAAQAAAAJAAAAAAAFAAQAAAAJAAAAAAAGAAQAAAAJAAAAAAAHAAQAAAAJAAAAAAAIAAQAAAAJAAAAAAAJAAQAAAAJAAAAAAAKAAQAAAAJAAAAAAALAAQAAAAJAAAAAAAMAAQAAAAJAAAAAAANAAQAAAAJAAAAAAAOAAQAAAAJAAAAAAAOAAMAAAAJAAAAAAAOAAIAAAAJAAAAAAABAAAAAAAJAAAAAAABAAEAAAAJAAAAAAABAAIAAAAJAAAAAAABAAMAAAAJAAAAAAABAAQAAAAJAAAAAAACAAQAAAAJAAAAAAAGAAEAAAAJAAAAAAAFAAEAAAAJAAAAAAAGAAAAAAAJAAAAAAAFAAAAAAAJAAAAAAAHAP7/AAAJAAAAAAABAPz/AAAJAAAAAAABAP3/AAAJAAAAAAABAP7/AAAJAAAAAAAIAP7/AAAJAAAAAAAJAP7/AAAJAAAAAAAKAP7/AAAJAAAAAAALAP7/AAAJAAAAAAAWAPz/AAAJAAAAAAAXAPz/AAAJAAAAAAAYAPz/AAAJAAAAAAAZAPz/AAAJAAAAAAAWAPn/AAAJAAAAAAAXAPn/AAAJAAAAAAAYAPn/AAAJAAAAAAAZAPn/AAAJAAAAAAAaAPn/AAAJAAAAAAAbAPn/AAAJAAAAAAAcAPn/AAAJAAAAAAAdAPn/AAAJAAAAAAAeAPn/AAAJAAAAAAAfAPn/AAAJAAAAAAAgAPn/AAAJAAAAAAAgAPr/AAAJAAAAAAAgAPv/AAAJAAAAAAAgAPz/AAAJAAAAAAAgAP3/AAAJAAAAAAAaAPz/AAAJAAAAAAAbAPz/AAAJAAAAAAAcAPz/AAAJAAAAAAAdAPz/AAAJAAAAAAAdAP3/AAAJAAAAAAAdAP7/AAAJAAAAAAAdAP//AAAJAAAAAAAdAAAAAAAJAAAAAAAdAAEAAAAJAAAAAAAgAP7/AAAJAAAAAAAgAP//AAAJAAAAAAAhAP//AAAJAAAAAAAiAP//AAAJAAAAAAAjAP//AAAJAAAAAAAkAP//AAAJAAAAAAAlAP//AAAJAAAAAAAmAP//AAAJAAAAAAAmAAAAAAAJAAAAAAAmAAEAAAAJAAAAAAAmAAIAAAAJAAAAAAAmAAMAAAAJAAAAAAAmAAQAAAAJAAAAAAAmAAUAAAAJAAAAAAAdAAIAAAAJAAAAAAAeAAIAAAAJAAAAAAAfAAIAAAAJAAAAAAAgAAIAAAAJAAAAAAAhAAIAAAAJAAAAAAAiAAIAAAAJAAAAAAAiAAMAAAAJAAAAAAAiAAQAAAAJAAAAAAAiAAUAAAAJAAAAAAAiAAYAAAAJAAAAAAAiAAcAAAAJAAAAAAAiAAgAAAAJAAAAAAAmAAYAAAAJAAAAAAAmAAcAAAAJAAAAAAAmAAgAAAAJAAAAAAAnAAgAAAAJAAAAAAAoAAgAAAAJAAAAAAApAAgAAAAJAAAAAAAiAAkAAAAJAAAAAAAiAAoAAAAJAAAAAAAiAAsAAAAJAAAAAAAjAAsAAAAJAAAAAAAkAAsAAAAJAAAAAAAlAAsAAAAJAAAAAAAmAAsAAAAJAAAAAAAnAAsAAAAJAAAAAAAoAAsAAAAJAAAAAAAqAAgAAAAJAAAAAAArAAgAAAAJAAAAAAArAAkAAAAJAAAAAAArAAoAAAAJAAAAAAArAAsAAAAJAAAAAAArAAwAAAAJAAAAAAArAA0AAAAJAAAAAAArAA4AAAAJAAAAAAAoAAwAAAAJAAAAAAAoAA0AAAAJAAAAAAAoAA4AAAAJAAAAAAAoAA8AAAAJAAAAAAAoABAAAAAJAAAAAAAnABAAAAAJAAAAAAAmABAAAAAJAAAAAAAlABAAAAAJAAAAAAAkABAAAAAJAAAAAAArAA8AAAAJAAAAAAArABAAAAAJAAAAAAArABEAAAAJAAAAAAArABIAAAAJAAAAAAArABMAAAAJAAAAAAArABQAAAAJAAAAAAAqABQAAAAJAAAAAAApABQAAAAJAAAAAAAoABQAAAAJAAAAAAAnABQAAAAJAAAAAAAmABQAAAAJAAAAAAAlABQAAAAJAAAAAAAkABQAAAAJAAAAAAAjABQAAAAJAAAAAAAiABQAAAAJAAAAAAAhABQAAAAJAAAAAAAgABQAAAAJAAAAAAAfABQAAAAJAAAAAAAfABMAAAAJAAAAAAAfABIAAAAJAAAAAAAfABEAAAAJAAAAAAAjABAAAAAJAAAAAAAiABAAAAAJAAAAAAAiAA8AAAAJAAAAAAAiAA4AAAAJAAAAAAAiAA0AAAAJAAAAAAAhAA0AAAAJAAAAAAAgAA0AAAAJAAAAAAAfAA0AAAAJAAAAAAAeAA0AAAAJAAAAAAAdAA0AAAAJAAAAAAAcAA0AAAAJAAAAAAAbAA0AAAAJAAAAAAAaAA0AAAAJAAAAAAAfABAAAAAJAAAAAAAeABAAAAAJAAAAAAAdABAAAAAJAAAAAAAcABAAAAAJAAAAAAAbABAAAAAJAAAAAAAaABAAAAAJAAAAAAAZABAAAAAJAAAAAAAZAA0AAAAJAAAAAAAYAA0AAAAJAAAAAAAXAA0AAAAJAAAAAAAWAA0AAAAJAAAAAAAVAA0AAAAJAAAAAAAUAA0AAAAJAAAAAAATAA0AAAAJAAAAAAASAA0AAAAJAAAAAAARAA0AAAAJAAAAAAAQAA0AAAAJAAAAAAAPAA0AAAAJAAAAAAAOAA0AAAAJAAAAAAAYABAAAAAJAAAAAAAXABAAAAAJAAAAAAAWABAAAAAJAAAAAAAVABAAAAAJAAAAAAAUABAAAAAJAAAAAAATABAAAAAJAAAAAAASABAAAAAJAAAAAAARABMAAAAJAAAAAAARABQAAAAJAAAAAAARABUAAAAJAAAAAAARABIAAAAJAAAAAAARABEAAAAJAAAAAAARABAAAAAJAAAAAAAOABAAAAAJAAAAAAAOABEAAAAJAAAAAAAOABIAAAAJAAAAAAAOABMAAAAJAAAAAAAOABQAAAAJAAAAAAAOABUAAAAJAAAAAAAOAA8AAAAJAAAAAAAOAA4AAAAJAAAAAAD//xUAAAAJAAAAAAD//xQAAAAJAAAAAAD//xMAAAAJAAAAAAD//xIAAAAJAAAAAAACABIAAAAJAAAAAAACABMAAAAJAAAAAAACABQAAAAJAAAAAAACABUAAAAJAAAAAAACABEAAAAJAAAAAAACABAAAAAJAAAAAAACAA8AAAAJAAAAAAABAA8AAAAJAAAAAAAAAA8AAAAJAAAAAAD+/xIAAAAJAAAAAAD9/xIAAAAJAAAAAAD8/xIAAAAJAAAAAAD8/xEAAAAJAAAAAAD8/xAAAAAJAAAAAAD8/w8AAAAJAAAAAAD8/w4AAAAJAAAAAAD8/w0AAAAJAAAAAAD//w0AAAAJAAAAAAD//w4AAAAJAAAAAAD//w8AAAAJAAAAAAA=")
 enabled = false
 
+[node name="Tree4" parent="." unique_id=2003267176 instance=ExtResource("11_cqvoy")]
+position = Vector2(956, 72)
+
+[node name="Tree5" parent="." unique_id=1634269335 instance=ExtResource("11_cqvoy")]
+position = Vector2(200, 4)
+
+[node name="Tree2" parent="." unique_id=25046927 instance=ExtResource("11_cqvoy")]
+position = Vector2(-576, -320)
+
+[node name="ItemPickup" parent="." unique_id=1150169533 instance=ExtResource("18_khisp")]
+position = Vector2(1180, -196)
+
+[node name="ItemInteract" parent="ItemPickup" index="0" unique_id=1282909236]
+position = Vector2(1, -2)
+TimelineGroup = Array[Object]([SubResource("Resource_6rluf")])
+Turn = null
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_nkot8")])
+
+[node name="Cutscene" type="AnimationPlayer" parent="." unique_id=833884976]
+libraries/ = SubResource("AnimationLibrary_t5igd")
+script = ExtResource("33_xuryy")
+InitialPositions = Array[Array]([[Vector2(1432, -108), Vector2(1432, -108)], [Vector2(272, -376), Vector2(272, -376)]])
+CutsceneNames = Array[String](["Cutscene_0", "Sidequest3"])
+
+[node name="NPC6" parent="." unique_id=1944814371 instance=ExtResource("18_563wv")]
+position = Vector2(1396, 492)
+
+[node name="CollisionShape2D" parent="NPC6" index="0" unique_id=2048845046]
+TimelineGroup = Array[Object]([SubResource("Resource_jt2t6")])
+Variables = Array[Object]([])
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_b82om")])
+
+[node name="AnimationPlayer" parent="NPC6/CollisionShape2D/Sprite2D" parent_id_path=PackedInt32Array(1944814371, 540339726) index="0" unique_id=2144689237]
+root_node = NodePath("../../../../NPC6")
+
+[node name="CheckFlags" parent="NPC6" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("18_0tprg")]([SubResource("Resource_11f73")])
+CheckEffects = Array[ExtResource("19_bxbah")]([SubResource("Resource_qts8n")])
+
+[node name="NPC3" parent="." unique_id=282327248 instance=ExtResource("18_563wv")]
+position = Vector2(-500, -248)
+
+[node name="CollisionShape2D" parent="NPC3" index="0" unique_id=2048845046]
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_g70vh")])
+
+[node name="Sprite2D" parent="NPC3/CollisionShape2D" index="0" unique_id=540339726]
+frame = 11
+
+[node name="CheckFlags" parent="NPC3" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("18_0tprg")]([SubResource("Resource_o768e")])
+
+[node name="NPC4" parent="." unique_id=1610394308 instance=ExtResource("18_563wv")]
+position = Vector2(1184, -232)
+
+[node name="CollisionShape2D" parent="NPC4" index="0" unique_id=2048845046]
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_xuryy")])
+
+[node name="CheckFlags" parent="NPC4" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("18_0tprg")]([SubResource("Resource_58ugw")])
+
+[node name="NPC5" parent="." unique_id=1139392761 instance=ExtResource("18_563wv")]
+position = Vector2(196, 72)
+
+[node name="CollisionShape2D" parent="NPC5" index="0" unique_id=2048845046]
+EffectResources = Array[ExtResource("20_souxd")]([SubResource("Resource_1cdx0")])
+
+[node name="CheckFlags" parent="NPC5" index="1" unique_id=1003066104]
+checkQuests = Array[ExtResource("18_0tprg")]([SubResource("Resource_1b1v7")])
+
+[node name="Door6" parent="." unique_id=1223317569 instance=ExtResource("12_rcip0")]
+position = Vector2(-64, 424)
+Scene = 37
+Area = 1
+LoadPosition = Vector2(0, 80)
+
 [editable path="Cams"]
 [editable path="Borders"]
+[editable path="Tree"]
+[editable path="Tree/Door"]
 [editable path="Door"]
 [editable path="Door2"]
 [editable path="Door3"]
 [editable path="Door4"]
 [editable path="Door5"]
+[editable path="NPC"]
+[editable path="NPC2"]
 [editable path="Course/CollisionMap"]
+[editable path="ItemPickup"]
+[editable path="NPC6"]
+[editable path="NPC6/CollisionShape2D/Sprite2D/AnimationPlayer"]
+[editable path="NPC3"]
+[editable path="NPC4"]
+[editable path="NPC5"]

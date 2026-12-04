@@ -43,9 +43,13 @@ shader_parameter/top_color = Color(1, 0.16078432, 0.22745098, 1)
 shader_parameter/light_start = 0.34800001653
 shader_parameter/light_end = 0.66800003173
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lwtf"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xw0p7"]
 resource_local_to_scene = true
 size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2lwtf"]
+resource_local_to_scene = true
+size = Vector2(122, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbcrd"]
 resource_local_to_scene = true
@@ -140,21 +144,34 @@ tile_set = ExtResource("8_6lw30")
 
 [node name="Door" parent="." unique_id=1602749411 instance=ExtResource("10_xw0p7")]
 position = Vector2(282, 320)
+Scene = 9
+Area = 1
+LoadPosition = Vector2(160, -312)
 
 [node name="CollisionShape2D" parent="Door" index="0" unique_id=1179102348]
-shape = SubResource("RectangleShape2D_2lwtf")
+shape = SubResource("RectangleShape2D_xw0p7")
 
 [node name="Door2" parent="." unique_id=1529623434 instance=ExtResource("10_xw0p7")]
 position = Vector2(-524, 320)
+Scene = 9
+Area = 1
+LoadPosition = Vector2(-348, -312)
+
+[node name="CollisionShape2D" parent="Door2" index="0" unique_id=1179102348]
+shape = SubResource("RectangleShape2D_2lwtf")
 
 [node name="Door3" parent="." unique_id=1053428826 instance=ExtResource("10_xw0p7")]
 position = Vector2(-1024, -156)
+Scene = 11
 
 [node name="CollisionShape2D" parent="Door3" index="0" unique_id=1179102348]
 shape = SubResource("RectangleShape2D_mbcrd")
 
 [node name="Door4" parent="." unique_id=519994215 instance=ExtResource("10_xw0p7")]
 position = Vector2(736, -48)
+Scene = 15
+Area = 1
+LoadPosition = Vector2(-664, -64)
 
 [node name="CollisionShape2D" parent="Door4" index="0" unique_id=1179102348]
 shape = SubResource("RectangleShape2D_a45o5")
@@ -164,5 +181,6 @@ shape = SubResource("RectangleShape2D_a45o5")
 [editable path="DataTileMap"]
 [editable path="Bridge"]
 [editable path="Door"]
+[editable path="Door2"]
 [editable path="Door3"]
 [editable path="Door4"]

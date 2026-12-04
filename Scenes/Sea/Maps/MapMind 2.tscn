@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://du1fel58q8in6" path="res://Resources/Items/Equipment/Rest Memory.tres" id="14_6yvjd"]
 [ext_resource type="Script" uid="uid://b85h0am1yqcei" path="res://Scripts/Overworld/Interactions/InteractionResources/InteractEffectResource.cs" id="15_qiejb"]
 [ext_resource type="Script" uid="uid://dodbxq2rl22x" path="res://Scripts/Items/Equipment.cs" id="15_typ2r"]
+[ext_resource type="Script" uid="uid://v1cgtdjjxke3" path="res://Scripts/Items/Items.cs" id="17_a04yq"]
 [ext_resource type="Script" uid="uid://cxvl201jx7h07" path="res://Scripts/Overworld/Interactions/InteractionResources/Effects/ItemInteractEffectResource.cs" id="18_a04yq"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_kj6p5"]
@@ -75,18 +76,24 @@ Variants = []
 TimelineDict = Dictionary[String, Variant]({})
 metadata/_custom_type_script = "uid://cnb8dnl86kpka"
 
+[sub_resource type="Resource" id="Resource_27pev"]
+script = ExtResource("17_a04yq")
+Base = ExtResource("14_6yvjd")
+Amount = 1
+metadata/_custom_type_script = "uid://v1cgtdjjxke3"
+
+[sub_resource type="Resource" id="Resource_yf2gc"]
+script = ExtResource("18_a04yq")
+KeyGameID = "WaterMindItem1"
+Delete = true
+ItemsToGive = Array[Array]([[SubResource("Resource_27pev")]])
+metadata/_custom_type_script = "uid://cxvl201jx7h07"
+
 [sub_resource type="Resource" id="Resource_b0hu5"]
 script = ExtResource("15_typ2r")
 Base = ExtResource("14_6yvjd")
 Amount = 1
 metadata/_custom_type_script = "uid://dodbxq2rl22x"
-
-[sub_resource type="Resource" id="Resource_27pev"]
-script = ExtResource("18_a04yq")
-KeyGameID = "WaterMindItem1"
-Delete = true
-ItemsToGive = Array[Object]([SubResource("Resource_b0hu5")])
-metadata/_custom_type_script = "uid://cxvl201jx7h07"
 
 [node name="MapMind1" type="Node2D" unique_id=198236374]
 script = ExtResource("1_pibpq")
@@ -291,14 +298,13 @@ texture = null
 [node name="ItemPickup" parent="." unique_id=451618955 instance=ExtResource("12_wban4")]
 position = Vector2(-552, 48)
 
-[node name="ItemInteract" parent="ItemPickup" index="0" unique_id=1282909236 node_paths=PackedStringArray("Effects")]
+[node name="ItemInteract" parent="ItemPickup" index="0" unique_id=1282909236]
 TimelineGroup = Array[Object]([SubResource("Resource_a04yq")])
 TimelineGroupIndex = null
 TimelineIndex = null
 Timeline = null
 Turn = null
-Effects = [NodePath("Item")]
-EffectResources = Array[ExtResource("15_qiejb")]([SubResource("Resource_27pev")])
+EffectResources = Array[ExtResource("15_qiejb")]([SubResource("Resource_yf2gc")])
 FacingDirection = null
 FacingRight = null
 SpokenTo = null
